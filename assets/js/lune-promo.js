@@ -42,7 +42,8 @@
   }
   var today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
   window.LunePromo = null;
-  if (today > END) { if (today >= XMAS_FROM && today <= XMAS_TO) christmas(); return; }
+  if (today > END) { if (today >= XMAS_FROM && today <= XMAS_TO){ christmas(); onReady(keepFormFree); } return; }
+  function onReady(f){ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
   var SERVICE = 'Hydra Glow Facial (Aquafacial)';
   var TEXT = 'Neukundinnen: −30 % auf Ihr erstes Hydra Glow Facial', SUB = 'bei Terminanfrage bis 30.11.2026';
   var TAG = '[Angebot −30 % Hydra Glow Neukundin]';
@@ -124,6 +125,19 @@
     }
   }
 
-  function start(){ css(); chip(); bookingLine(); prices(); }
+  // the floating chip must never cover the booking form (it sat on top of "Behandlung" on phones)
+  function keepFormFree(){
+    if (!('IntersectionObserver' in window)) return;
+    var forms = document.querySelectorAll('#booking, #anfrage, form');
+    if (!forms.length) return;
+    var seen = new Set();
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      var chipEl = document.getElementById('lunePromo');
+      if (chipEl) chipEl.style.display = seen.size ? 'none' : '';
+    });
+    forms.forEach(function(f){ io.observe(f); });
+  }
+  function start(){ css(); chip(); bookingLine(); prices(); keepFormFree(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
