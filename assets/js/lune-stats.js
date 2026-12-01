@@ -78,6 +78,7 @@
   }, true);
 
   // Booking and skin-check requests: the site dispatches these events after a successful send.
+  window.addEventListener('lune:slots', function(e){ var k = e && e.detail && e.detail.k; if (/^(slots_shown|slot_pick|slots_none)$/.test(k || '')) send({t:'event', k:k}); });
   window.addEventListener('lune:booking-sent', function(){ send({t:'event', k:'booking_submit'}); });
   window.addEventListener('lune:booking-failed', function(){ send({t:'event', k:'booking_fail'}); });
   // why a time was refused (sunday / early / late), never the chosen values
