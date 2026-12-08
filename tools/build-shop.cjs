@@ -49,7 +49,7 @@ const FAQ = [
   ["Wie schnell wird geliefert und was kostet der Versand?", "Wir versenden innerhalb Deutschlands mit DHL in 1–3 Werktagen. Der Versand kostet 4,95 €, ab einem Bestellwert von 50 € ist er kostenlos."],
   ["Wie kann ich bezahlen?", "Die Zahlung erfolgt ausschließlich und sicher über PayPal. Sie wählen Ihre Lieferadresse bei PayPal und prüfen Ihre Bestellung anschließend noch einmal bei uns, bevor sie verbindlich wird."],
   ["Welches Produkt passt zu meiner Haut?", "Wir beraten Sie gern persönlich im Studio oder starten Sie mit dem kostenlosen Lune Skin Check. Nach jeder Gesichtsbehandlung erhalten Sie außerdem eine Pflegeempfehlung."],
-  ["Gibt es Geschenkgutscheine?", "Ja, über 50 € oder 100 €. Sie erhalten den Gutschein nach der Zahlung sofort per E-Mail, mit Code und Link zum Ausdrucken. Einlösbar für alle Behandlungen und Produkte im Studio, ohne Versandkosten."],
+  ["Gibt es Geschenkgutscheine?", "Ja, über 30 €, 50 € oder 100 €. Sie erhalten den Gutschein nach der Zahlung sofort per E-Mail, mit Code und Link zum Ausdrucken. Einlösbar für alle Behandlungen und Produkte im Studio, ohne Versandkosten."],
   ["Kann ich Produkte auch im Studio abholen?", "Ja – schreiben Sie uns kurz per WhatsApp (0179 1544002), wir legen Ihre Produkte zurück. Sie bezahlen dann bei Abholung in der Mittelstraße 1."],
 ];
 const hero = items.filter(p => ["07738", "07930", "07939", "07710"].includes(p.sku));
