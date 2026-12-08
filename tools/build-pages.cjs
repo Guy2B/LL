@@ -168,7 +168,7 @@ const pages = [
       ["Wie oft sollte man ein Aquafacial machen?", "Für ein gleichmäßig gepflegtes Hautbild empfehlen wir eine Behandlung alle 4 bis 6 Wochen. Vor besonderen Anlässen idealerweise einige Tage vorher."],
       ["Was kostet ein Aquafacial in Worms?", "Das Hydra Glow Facial (Aquafacial) kostet bei Lune Beauty 130 € für 90 Minuten. LED-Maske oder Radiofrequenz können für je 10 € ergänzt werden."],
       ["Ist ein Aquafacial dasselbe wie ein HydraFacial?", "HydraFacial ist der Markenname eines bestimmten Geräteherstellers. Das Aquafacial arbeitet nach demselben Prinzip der Hydradermabrasion: Reinigung, Peeling und Wirkstoffe mit Wasser und sanftem Vakuum. Bei Lune Beauty kombinieren wir es zusätzlich mit Ultraschall, LED-Licht und Massage."],
-      ["Kann ich ein Aquafacial verschenken?", "Ja. Mit einem <a href=\"gutschein-kosmetik-worms.html\">Lune Beauty Geschenkgutschein</a> über 50 € oder 100 € kann die Beschenkte ihre Behandlung selbst wählen, zum Beispiel ein Hydra Glow Facial."],
+      ["Kann ich ein Aquafacial verschenken?", "Ja. Mit einem <a href=\"gutschein-kosmetik-worms.html\">Lune Beauty Geschenkgutschein</a> über 30 €, 50 € oder 100 € kann die Beschenkte ihre Behandlung selbst wählen, zum Beispiel ein Hydra Glow Facial."],
     ],
     ctaTitle: "Ihr Aquafacial in Worms anfragen", ctaText: "Lune Beauty · Mittelstraße 1 · 67547 Worms. Senden Sie Ihren Wunschtermin – wir melden uns persönlich zurück.",
     related: [["gesichtsbehandlung-worms.html", "Alle Gesichtsbehandlungen"], ["anti-aging-worms.html", "Anti-Aging"], ["akne-behandlung-worms.html", "Unreine Haut"], ["preise.html", "Preisliste"]],
@@ -418,9 +418,9 @@ const GS_FAQ = [
 function gutscheinPage() {
   const file = "gutschein-kosmetik-worms.html", url = SITE + file;
   const p = { crumb: "Gutschein Kosmetik Worms", kicker: "Geschenkgutschein · Worms", h1: "Kosmetik-Gutschein für Worms – schöne Momente verschenken.",
-    lead: "Ein Lune Beauty Geschenkgutschein über 50 € oder 100 €: einlösbar für alle Behandlungen und Produkte in unserem Studio in der Mittelstraße. Sofort per E-Mail, ohne Versandkosten.",
+    lead: "Ein Lune Beauty Geschenkgutschein über 30 €, 50 € oder 100 €: einlösbar für alle Behandlungen und Produkte in unserem Studio in der Mittelstraße. Sofort per E-Mail, ohne Versandkosten.",
     ctaHref: "shop.html#Geschenkgutscheine", ctaLabel: "Gutschein kaufen", secondaryHref: "#so-funktionierts", secondaryLabel: "So funktioniert’s",
-    trust: ["Sofort per E-Mail", "3 Jahre gültig", "Für alle Behandlungen"], heroImg: "lune/hero-gutschein.webp", heroAlt: "Lune Beauty Geschenkgutscheine über 50 € und 100 €", heroNote: ["50 € oder 100 €", "Wunschbetrag im Studio"] };
+    trust: ["Sofort per E-Mail", "3 Jahre gültig", "Für alle Behandlungen"], heroImg: "lune/hero-gutschein.webp", heroAlt: "Lune Beauty Geschenkgutscheine über 30 €, 50 € und 100 €", heroNote: ["30 €, 50 € oder 100 €", "Wunschbetrag im Studio"] };
   const ld = [
     { "@type": "WebPage", "@id": url + "#page", name: "Kosmetik-Gutschein Worms – Lune Beauty", url, isPartOf: { "@id": SITE + "#website" }, about: BUSINESS,
       mainEntity: { "@type": "ItemList", itemListElement: [50, 100].map((v, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + `produkt/geschenkgutschein-${v}-euro.html`, name: `Geschenkgutschein ${v} €` })) } },
@@ -428,7 +428,7 @@ function gutscheinPage() {
     { "@type": "FAQPage", mainEntity: GS_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   const ideas = [["Aquafacial", "Hydra Glow Facial für frische, klare Haut", "130 €", "aquafacial-worms.html"], ["Spa Maniküre", "Handbad, Nagelpflege, Maske und Massage", "52 €", "manikuere-pedikuere-worms.html"], ["Kombi Augenbehandlung", "Brauen formen und färben, Wimpern färben", "45 €", "augenpflege-worms.html"]];
-  const html = head({ title: "Gutschein Kosmetik Worms | Geschenkgutschein Lune Beauty", desc: "Kosmetik-Gutschein in Worms: Lune Beauty Geschenkgutschein über 50 € oder 100 €, sofort per E-Mail, 3 Jahre gültig, für alle Behandlungen und Produkte.", path: file, ogTitle: "Kosmetik-Gutschein Worms – Lune Beauty", image: SITE + "assets/img/lune/hero-gutschein.webp", ld }) + `
+  const html = head({ title: "Gutschein Kosmetik Worms | Geschenkgutschein Lune Beauty", desc: "Kosmetik-Gutschein in Worms: Lune Beauty Geschenkgutschein über 30 €, 50 € oder 100 €, sofort per E-Mail, 3 Jahre gültig, für alle Behandlungen und Produkte.", path: file, ogTitle: "Kosmetik-Gutschein Worms – Lune Beauty", image: SITE + "assets/img/lune/hero-gutschein.webp", ld }) + `
 ${nav({ active: "" })}
 
 ${hero(p)}
@@ -454,7 +454,7 @@ ${[50, 100].map(v => `          <div class="price-row"><div><h3><a style="color:
   </section>
 
   <section class="section-smart">
-    <div class="process-head"><h2>Beliebte Behandlungen zum Verschenken</h2><p>Mit 50 € oder 100 € lässt sich vieles erleben, ein Restguthaben bleibt erhalten.</p></div>
+    <div class="process-head"><h2>Beliebte Behandlungen zum Verschenken</h2><p>Mit 30 €, 50 € oder 100 € lässt sich vieles erleben, ein Restguthaben bleibt erhalten.</p></div>
     <div class="process-grid">
 ${ideas.map(([h, t, pr, href]) => `      <article class="process-card"><small>${pr}</small><h3><a style="color:inherit;text-decoration:none" href="${href}">${h}</a></h3><p>${t}</p></article>`).join("\n")}
     </div>
@@ -463,7 +463,7 @@ ${ideas.map(([h, t, pr, href]) => `      <article class="process-card"><small>${
   <section class="section-smart" id="so-funktionierts">
     <div class="process-head"><h2>So funktioniert’s</h2><p>In wenigen Minuten verschenkt, ganz ohne Versand.</p></div>
     <div class="process-grid">
-      <article class="process-card"><small>01</small><h3>Betrag wählen</h3><p>50 € oder 100 € im Shop in den Warenkorb legen und sicher mit PayPal bezahlen.</p></article>
+      <article class="process-card"><small>01</small><h3>Betrag wählen</h3><p>30 €, 50 € oder 100 € im Shop in den Warenkorb legen und sicher mit PayPal bezahlen.</p></article>
       <article class="process-card"><small>02</small><h3>Per E-Mail erhalten</h3><p>Direkt nach der Zahlung kommt Ihr Gutschein mit Code und Link zum Ausdrucken oder Weiterleiten.</p></article>
       <article class="process-card"><small>03</small><h3>Einlösen in Worms</h3><p>Die Beschenkte fragt einen Termin an und nennt beim Besuch den Code. Der Betrag wird verrechnet.</p></article>
     </div>

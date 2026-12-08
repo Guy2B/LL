@@ -2,6 +2,29 @@
  "updated": "2026-10-08",
  "items": [
   {
+   "id": "G30",
+   "sku": "GUTSCHEIN-30",
+   "slug": "geschenkgutschein-30-euro",
+   "brand": "Lune Beauty",
+   "line": "GESCHENKGUTSCHEIN",
+   "name": "Geschenkgutschein 30 €",
+   "title": "Geschenkgutschein 30 €",
+   "size": "Digital per E-Mail · zum Ausdrucken",
+   "price": 30,
+   "unitPrice": "Für Behandlungen & Produkte",
+   "category": "Geschenkgutscheine",
+   "concerns": [],
+   "ean": "",
+   "description": "Schenken Sie eine Auszeit: Der Lune Beauty Geschenkgutschein ist für alle Behandlungen und Produkte in unserem Studio in Worms einlösbar. Nach der Zahlung erhalten Sie den Gutschein sofort per E-Mail mit persönlichem Code und Link zum Ausdrucken oder Weiterleiten. Ein Restguthaben bleibt erhalten. Gültig drei Jahre bis zum Jahresende.",
+   "application": "Termin anfragen und beim Besuch den Gutscheincode nennen oder den Gutschein zeigen. Der Betrag wird mit der Rechnung verrechnet. Keine Barauszahlung.",
+   "skin": [],
+   "voucher": true,
+   "images": [
+    "assets/shop/img/gutschein-30-1.webp",
+    "assets/shop/img/gutschein-30-2.webp"
+   ]
+  },
+  {
    "id": "G50",
    "sku": "GUTSCHEIN-50",
    "slug": "geschenkgutschein-50-euro",
