@@ -8,7 +8,7 @@
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbw9ajjWLjDcnfr5HSUohETmArRk-k_gSzO7EBfWPoMMaDZYqvroQPrcOB7-u1q7LIEhhw/exec';
   var GROUPS = [["Gesicht", ["Basisbehandlung Gesicht", "Basisbehandlung Gesicht + Hals + Dekolleté", "Hydro Boost Gesicht", "Hydro Boost Gesicht & Dekolleté", "Relax & Glow Behandlung", "Hydra Glow Facial (Aquafacial)", "Aknebehandlung", "Anti-Aging Behandlung", "Sensi Treatment"]], ["Add-ons", ["LED Maske", "Radiofrequenz"]], ["Waxing", ["Oberlippe Waxing", "Kinn Waxing", "Gesichtswaxing komplett"]], ["Maniküre & Fußpflege", ["Klassische Maniküre", "Spa Maniküre", "Basis Fußpflege", "Spa Fußpflege"]], ["Extras", ["Farbe", "Farbe entfernen (Füße)", "Farbe entfernen (Hände)"]], ["Augenpflege", ["Wimpernfärben", "Augenbrauen färben", "Augenbrauenkorrektur", "Kombi Augenbehandlung"]]];
-  var META = {"Basisbehandlung Gesicht": [60, 69], "Basisbehandlung Gesicht + Hals + Dekolleté": [75, 85], "Hydro Boost Gesicht": [75, 89], "Hydro Boost Gesicht & Dekolleté": [80, 99], "Relax & Glow Behandlung": [90, 110], "Hydra Glow Facial (Aquafacial)": [90, 130], "Aknebehandlung": [70, 89], "Anti-Aging Behandlung": [90, 120], "Sensi Treatment": [75, 89], "LED Maske": [10, 10], "Radiofrequenz": [10, 10], "Oberlippe Waxing": [10, 15], "Kinn Waxing": [10, 15], "Gesichtswaxing komplett": [25, 30], "Klassische Maniküre": [0, 33], "Spa Maniküre": [0, 52], "Basis Fußpflege": [0, 50], "Spa Fußpflege": [0, 65], "Farbe": [0, 10], "Farbe entfernen (Füße)": [0, 20], "Farbe entfernen (Hände)": [0, 10], "Wimpernfärben": [0, 20], "Augenbrauen färben": [0, 15], "Augenbrauenkorrektur": [0, 15], "Kombi Augenbehandlung": [0, 45]};   // name: [minutes, price €]
+  var META = {"Basisbehandlung Gesicht": [60, 69], "Basisbehandlung Gesicht + Hals + Dekolleté": [75, 85], "Hydro Boost Gesicht": [75, 89], "Hydro Boost Gesicht & Dekolleté": [80, 99], "Relax & Glow Behandlung": [90, 110], "Hydra Glow Facial (Aquafacial)": [90, 130], "Aknebehandlung": [70, 89], "Anti-Aging Behandlung": [90, 120], "Sensi Treatment": [75, 89], "LED Maske": [10, 10], "Radiofrequenz": [10, 10], "Oberlippe Waxing": [10, 15], "Kinn Waxing": [10, 15], "Gesichtswaxing komplett": [25, 30], "Klassische Maniküre": [25, 33], "Spa Maniküre": [45, 52], "Basis Fußpflege": [45, 50], "Spa Fußpflege": [60, 65], "Farbe": [30, 10], "Farbe entfernen (Füße)": [30, 20], "Farbe entfernen (Hände)": [30, 10], "Wimpernfärben": [30, 20], "Augenbrauen färben": [30, 15], "Augenbrauenkorrektur": [30, 15], "Kombi Augenbehandlung": [45, 45]};   // name: [minutes, price €]
   var OPEN = 9 * 60, DEFAULT_DURATION = 60;
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var berlinToday = function(){ return new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Berlin'}).format(new Date()); };
@@ -42,8 +42,8 @@
     var pre = box.getAttribute('data-lune-quick') || '';
     var f = document.createElement('form'); f.className = 'lqb';
     f.innerHTML =
-      '<label>Behandlung<select name="service" required><option value="">Behandlung wählen</option>' +
-        GROUPS.map(function(g){ return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function(o){ return '<option' + (o === pre ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</optgroup>'; }).join('') +
+      '<label>Behandlung<select name="service" required translate="no" class="notranslate"><option value="">Behandlung wählen</option>' +
+        GROUPS.map(function(g){ return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function(o){ return '<option value="' + esc(o) + '"' + (o === pre ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</optgroup>'; }).join('') +
       '</select></label>' +
       '<div class="svc" hidden></div>' +
       '<div class="row"><label>Wunschtag<input name="date" type="date" required></label>' +
