@@ -6,6 +6,10 @@
   'use strict';
   // name: [minutes, price €]
   var EXTRAS = {
+    'LED Maske': [10, 10],
+    'Radiofrequenz': [10, 10],
+    'Oberlippe Waxing': [10, 29],
+    'Kinn Waxing': [10, 29],
     'Wimpernfärben': [30, 35],
     'Augenbrauen färben': [30, 35],
     'Augenbrauenkorrektur': [30, 35],
@@ -45,8 +49,10 @@
     div.innerHTML = '<label for="booking-extra">Ergänzung zu Ihrer Behandlung <span style="font-weight:400;opacity:.7">(optional)</span></label>' +
       '<select id="booking-extra" name="extra" translate="no" class="notranslate"><option value="">Keine Ergänzung</option>' +
       Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + ' · + ' + EXTRAS[k][1] + ' €</option>'; }).join('') +
-      '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Einzelne Leistungen ohne Hauptbehandlung buchen Stammkundinnen gern direkt per <a href="https://wa.me/491791544002" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</div>';
+      '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Ab dem zweiten Besuch buchen Mitglieder im Lune Mondkreis einzelne Leistungen auch ohne Hauptbehandlung, direkt per <a href="https://wa.me/491791544002" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
+    // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
+    try { var q = new URLSearchParams(location.search).get('service'); if (q && EXTRAS[q]) $('booking-extra').value = q; } catch (_) {}
     $('booking-extra').addEventListener('change', function(){ setTimeout(update, 30); });
     $('booking-service').addEventListener('change', function(){ setTimeout(update, 30); });
   }
