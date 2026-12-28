@@ -7,8 +7,7 @@
   // name: [minutes, price €]
   var EXTRAS = {
     'Hals & Dekolleté': [15, 16],
-    'LED Maske': [10, 10],
-    'Radiofrequenz': [10, 10],
+    'Lune Glow-Upgrade': [20, 35],
     'Oberlippe Waxing': [10, 29],
     'Kinn Waxing': [10, 29],
     'Wimpernfärben': [30, 35],
@@ -41,7 +40,9 @@
   var ALIAS = {
     'Basisbehandlung Gesicht + Hals + Dekolleté': ['Basisbehandlung Gesicht', 'Hals & Dekolleté'],
     'Hydro Boost Gesicht & Dekolleté': ['Hydro Boost Gesicht', 'Hals & Dekolleté'],
-    'Kombi Augenbehandlung': ['Lune Augenblick', '']
+    'Kombi Augenbehandlung': ['Lune Augenblick', ''],
+    'LED Maske': ['', 'Lune Glow-Upgrade'],
+    'Radiofrequenz': ['', 'Lune Glow-Upgrade']
   };
   function chosen(){ var x = $('booking-extra'); return x && EXTRAS[x.value] ? x.value : ''; }
   function eur(n){ return n.toFixed(2).replace('.', ',') + ' €'; }
@@ -61,7 +62,7 @@
     div.className = 'booking-field';
     div.innerHTML = '<label for="booking-extra">Ergänzung zu Ihrer Behandlung <span style="font-weight:400;opacity:.7">(optional)</span></label>' +
       '<select id="booking-extra" name="extra" translate="no" class="notranslate"><option value="">Keine Ergänzung</option>' +
-      Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + (k === 'Hals & Dekolleté' ? ' · + 10 bis 16 €' : ' · + ' + EXTRAS[k][1] + ' €') + '</option>'; }).join('') +
+      Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + (k === 'Hals & Dekolleté' ? ' · + 10 bis 16 €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : ' · + ' + EXTRAS[k][1] + ' €') + '</option>'; }).join('') +
       '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Ab dem zweiten Besuch buchen Mitglieder im Lune Mondkreis einzelne Leistungen auch ohne Hauptbehandlung, direkt per <a href="https://wa.me/491791544002" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
@@ -69,7 +70,7 @@
       var q = new URLSearchParams(location.search).get('service');
       if (q && EXTRAS[q]) $('booking-extra').value = q;
       else if (q && ALIAS[q]) setTimeout(function(){
-        var s = $('booking-service'); s.value = ALIAS[q][0]; s.dispatchEvent(new Event('change', {bubbles: true}));
+        var s = $('booking-service'); if (ALIAS[q][0]) { s.value = ALIAS[q][0]; s.dispatchEvent(new Event('change', {bubbles: true})); }
         if (ALIAS[q][1]) { $('booking-extra').value = ALIAS[q][1]; setTimeout(update, 60); setTimeout(update, 700); }
       }, 400);
     } catch (_) {}

@@ -132,8 +132,7 @@ ${footer({})}`;
 }
 
 const ADDONS = [
-  { tag: "Add-on", name: "LED Maske", text: "Upgrade für Hautregeneration und mehr Ausstrahlung.", min: "10 Min.", price: 10 },
-  { tag: "Add-on", name: "Radiofrequenz", text: "Gezielte Tiefenwirkung für ein strafferes, festeres Hautgefühl.", min: "10 Min.", price: 10 },
+  { tag: "Mondkreis", name: "Lune Glow-Upgrade", svc: "Lune Glow-Upgrade", text: "LED Maske und Radiofrequenz zu Ihrer Gesichtsbehandlung, für Mitglieder im Lune Mondkreis.", min: "20 Min.", price: 35 },
 ];
 
 const pages = [
@@ -166,7 +165,7 @@ const pages = [
       ["Für welche Haut ist das Aquafacial geeignet?", "Für fast alle Hauttypen – besonders bei fahler, müder, trockener oder großporiger Haut. Bei sehr empfindlicher Haut empfehlen wir vorab eine kurze Beratung oder unser Sensi Treatment."],
       ["Sieht man danach Rötungen?", "Meist ist die Haut direkt danach frisch und rosig. Leichte Rötungen klingen in der Regel nach kurzer Zeit ab – Sie sind sofort wieder gesellschaftsfähig."],
       ["Wie oft sollte man ein Aquafacial machen?", "Für ein gleichmäßig gepflegtes Hautbild empfehlen wir eine Behandlung alle 4 bis 6 Wochen. Vor besonderen Anlässen idealerweise einige Tage vorher."],
-      ["Was kostet ein Aquafacial in Worms?", "Das Hydra Glow Facial (Aquafacial) kostet bei Lune Beauty 130 € für 90 Minuten. LED-Maske oder Radiofrequenz können für je 10 € ergänzt werden."],
+      ["Was kostet ein Aquafacial in Worms?", "Das Hydra Glow Facial (Aquafacial) kostet bei Lune Beauty 130 € für 90 Minuten. Mitglieder im Lune Mondkreis können das Lune Glow-Upgrade mit LED-Maske und Radiofrequenz für 35 € ergänzen."],
       ["Ist ein Aquafacial dasselbe wie ein HydraFacial?", "HydraFacial ist der Markenname eines bestimmten Geräteherstellers. Das Aquafacial arbeitet nach demselben Prinzip der Hydradermabrasion: Reinigung, Peeling und Wirkstoffe mit Wasser und sanftem Vakuum. Bei Lune Beauty kombinieren wir es zusätzlich mit Ultraschall, LED-Licht und Massage."],
       ["Kann ich ein Aquafacial verschenken?", "Ja. Mit einem <a href=\"gutschein-kosmetik-worms.html\">Lune Beauty Geschenkgutschein</a> über 30 €, 50 € oder 100 € kann die Beschenkte ihre Behandlung selbst wählen, zum Beispiel ein Hydra Glow Facial."],
     ],
@@ -200,7 +199,7 @@ const pages = [
     faq: [
       ["Ab welchem Alter ist eine Anti-Aging Behandlung sinnvoll?", "Sobald Sie es sich wünschen – viele beginnen ab Ende 20 mit vorbeugender Pflege. Entscheidend ist das Hautbild, nicht das Alter."],
       ["Ist die Behandlung mit Nadeln oder Injektionen?", "Nein. Unsere Anti-Aging Behandlung ist rein kosmetisch: Massage, Wirkstoffe, LED-Licht und optional Radiofrequenz – ohne Nadeln und ohne Ausfallzeit."],
-      ["Was bringt Radiofrequenz?", "Radiofrequenz erwärmt die tieferen Hautschichten sanft und unterstützt so ein strafferes, festeres Hautgefühl. Sie kann jeder Gesichtsbehandlung für 10 € hinzugefügt werden."],
+      ["Was bringt Radiofrequenz?", "Radiofrequenz erwärmt die tieferen Hautschichten sanft und unterstützt so ein strafferes, festeres Hautgefühl. Mitglieder im Lune Mondkreis ergänzen sie zusammen mit der LED-Maske als Lune Glow-Upgrade für 35 € zu jeder Gesichtsbehandlung."],
       ["Wie oft sollte ich kommen?", "Für ein sichtbares, anhaltendes Ergebnis empfehlen wir eine Kur von mehreren Behandlungen im Abstand von 3 bis 4 Wochen, danach regelmäßige Pflege."],
     ],
     ctaTitle: "Ihre Anti-Aging Behandlung in Worms anfragen", ctaText: "Lune Beauty · Mittelstraße 1 · 67547 Worms. Wir beraten Sie gerne persönlich zur passenden Pflege.",
@@ -258,7 +257,7 @@ const pages = [
         { name: "Anti-Aging Behandlung", text: "Lifting · Anti-Aging Serum · LED-Therapie", min: "90 Min.", price: 120 },
         { name: "Hydra Glow Facial (Aquafacial)", svc: "Hydra Glow Facial (Aquafacial)", text: "Hydradermabrasion · Ultraschall · Serum · LED · Massage", min: "90 Min.", price: 130 },
       ] },
-      { title: "Add-ons", rows: ADDONS.map(a => ({ ...a, tag: "", book: false })) },
+      { title: "Für Mitglieder", rows: ADDONS },
       { title: "Gesichtswaxing", rows: [
         { name: "Gesichtswaxing komplett", text: "Oberlippe, Kinn und Wangen, mit beruhigender Pflege", min: "25 Min.", price: 46 },
         { name: "Oberlippe · Kinn", text: "Einzeln für Mitglieder im Lune Mondkreis und als Ergänzung zu einer Behandlung", price: "je 29", tag: "Ergänzung", book: false },
@@ -320,17 +319,17 @@ pages.push(
       ["Für wen ist Hydro Boost geeignet?", "Für alle, deren Haut trocken, gespannt, fahl oder feuchtigkeitsarm ist – unabhängig vom Alter. Auch Mischhaut kann zu wenig Feuchtigkeit haben."],
       ["Was ist der Unterschied zum Aquafacial?", "Hydro Boost ist eine klassische, intensive Feuchtigkeitsbehandlung mit Peeling, Serum und Maske. Beim Aquafacial (Hydra Glow Facial) arbeiten wir zusätzlich mit Hydradermabrasion, Ultraschall und LED."],
       ["Wie oft sollte ich Hydro Boost machen?", "Für ein dauerhaft gut versorgtes Hautbild empfehlen wir alle 4 bis 6 Wochen eine Behandlung – im Winter gern häufiger."],
-      ["Was kostet Hydro Boost in Worms?", "Hydro Boost Gesicht kostet bei Lune Beauty 89 € (75 Minuten), mit Dekolleté 99 € (80 Minuten). LED oder Radiofrequenz lassen sich für je 10 € ergänzen."],
+      ["Was kostet Hydro Boost in Worms?", "Hydro Boost Gesicht kostet bei Lune Beauty 89 € (75 Minuten), mit Dekolleté 99 € (80 Minuten). Mitglieder im Lune Mondkreis können das Lune Glow-Upgrade mit LED und Radiofrequenz für 35 € ergänzen."],
     ],
     ctaTitle: "Ihre Hydro Boost Behandlung in Worms anfragen", ctaText: "Lune Beauty · Mittelstraße 1 · 67547 Worms. Senden Sie Ihren Wunschtermin – wir melden uns persönlich.",
     related: [["aquafacial-worms.html", "Aquafacial"], ["led-therapie-worms.html", "LED-Therapie"], ["gesichtsbehandlung-worms.html", "Alle Gesichtsbehandlungen"], ["preise.html", "Preisliste"]],
   },
   {
-    file: "radiofrequenz-worms.html", heroImg: "lune/hero-radiofrequenz.webp", heroNote: ["+ 10 Minuten", "Add-on zu jeder Gesichtsbehandlung · 10 €"],
+    file: "radiofrequenz-worms.html", heroImg: "lune/hero-radiofrequenz.webp", heroNote: ["+ 20 Minuten", "Lune Glow-Upgrade · 35 €"],
     heroAlt: "Multifunktionsgerät mit Radiofrequenz-Aufsatz bei Lune Beauty Worms",
     title: "Radiofrequenz in Worms | Straffe Haut – Lune Beauty",
     ogTitle: "Radiofrequenz Behandlung in Worms – Lune Beauty",
-    desc: "Radiofrequenz in Worms: sanfte Wärme für ein strafferes Hautgefühl – ohne Nadeln, ohne Ausfallzeit. Add-on zu jeder Gesichtsbehandlung für 10 €.",
+    desc: "Radiofrequenz in Worms: sanfte Wärme für ein strafferes Hautgefühl – ohne Nadeln, ohne Ausfallzeit. Als Lune Glow-Upgrade mit LED zu jeder Gesichtsbehandlung für 35 €.",
     serviceName: "Kosmetische Radiofrequenz in Worms", crumb: "Radiofrequenz Worms",
     kicker: "Radiofrequenz · Worms", h1: "Radiofrequenz in Worms – <em>sanfte Wärme</em> für mehr Spannkraft.",
     lead: "Kosmetische Radiofrequenz erwärmt die tieferen Hautschichten sanft. Das Ergebnis: ein strafferes, festeres Hautgefühl – angenehm, ohne Nadeln und ohne Ausfallzeit.",
@@ -338,7 +337,7 @@ pages.push(
     photo: "lune/card-radiofrequenz.webp", photoAlt: "Geräte für Radiofrequenz und Hydradermabrasion im Studio Lune Beauty", photoCaption: "Unsere Geräte · Lune Beauty Worms",
     intro: { eyebrow: "Radiofrequenz", h2: "Wärme, die die Haut straffer wirken lässt.",
       paras: ["Bei der Radiofrequenz gleitet ein Aufsatz unseres Multifunktionsgeräts mit sanften Bewegungen über die Haut. Die Radiowellen erzeugen eine angenehme, kontrollierte Wärme in den tieferen Hautschichten – das unterstützt ein festeres, glatteres Hautgefühl.",
-        "Radiofrequenz ist bei uns ein Add-on: Sie können sie für 10 € zu jeder Gesichtsbehandlung dazubuchen. Besonders gut passt sie zur Anti-Aging Behandlung und zum Aquafacial."],
+        "Radiofrequenz ist bei uns Teil des Lune Glow-Upgrade: zusammen mit der LED-Maske ergänzen Mitglieder im Lune Mondkreis sie für 35 € zu jeder Gesichtsbehandlung. Besonders gut passt sie zur Anti-Aging Behandlung und zum Aquafacial."],
       highlight: "Ihre Haut an Spannkraft verliert, die Konturen weicher werden oder Sie Ihre Anti-Aging-Pflege wirkungsvoll ergänzen möchten." },
     rows: [
       { tag: "Add-on", name: "Radiofrequenz", text: "Zu jeder Gesichtsbehandlung buchbar", min: "10 Min.", price: 10, book: false },
@@ -361,11 +360,11 @@ pages.push(
     related: DEVICE_RELATED,
   },
   {
-    file: "led-therapie-worms.html", heroImg: "lune/hero-led.webp", heroNote: ["+ 10 Minuten", "LED-Maske als Add-on · 10 €"],
+    file: "led-therapie-worms.html", heroImg: "lune/hero-led.webp", heroNote: ["+ 20 Minuten", "Lune Glow-Upgrade · 35 €"],
     heroAlt: "LED-Lichttherapie bei einer kosmetischen Gesichtsbehandlung",
     title: "LED-Therapie in Worms | Lichtpflege für die Haut – Lune Beauty",
     ogTitle: "LED-Lichttherapie in Worms – Lune Beauty",
-    desc: "LED-Therapie in Worms: kosmetisches Licht für Ausstrahlung und Regeneration – inklusive im Aquafacial und Anti-Aging oder als Add-on für 10 €.",
+    desc: "LED-Therapie in Worms: kosmetisches Licht für Ausstrahlung und Regeneration – inklusive im Aquafacial und Anti-Aging oder als Lune Glow-Upgrade für 35 €.",
     serviceName: "Kosmetische LED-Lichttherapie in Worms", crumb: "LED-Therapie Worms",
     kicker: "LED-Licht · Worms", h1: "LED-Therapie in Worms – <em>Licht</em>, das Ihre Haut pflegt.",
     lead: "Kosmetisches LED-Licht ist ein entspannender Abschluss jeder Gesichtsbehandlung: Sie liegen ruhig unter der Lichtmaske, während das Licht die Regeneration der Haut unterstützt.",
@@ -373,7 +372,7 @@ pages.push(
     photo: "lune/card-led.webp", photoAlt: "Behandlungskabine von Lune Beauty in Worms", photoCaption: "Unsere Behandlungskabine · Lune Beauty Worms",
     intro: { eyebrow: "LED-Lichttherapie", h2: "Zehn Minuten Licht für mehr Ausstrahlung.",
       paras: ["Bei der LED-Therapie wird die Haut mit Licht bestimmter Wellenlängen bestrahlt – ganz ohne Wärme oder UV-Strahlung. Je nach Hautbedürfnis wählen wir die Lichtfarbe: Rotlicht für Anti-Aging und Regeneration, Blaulicht für unreine Haut.",
-        "In unserem Hydra Glow Facial, der Anti-Aging Behandlung und der Relax & Glow Behandlung ist LED bereits enthalten. Zu allen anderen Gesichtsbehandlungen können Sie die LED-Maske für 10 € dazubuchen."],
+        "In unserem Hydra Glow Facial, der Anti-Aging Behandlung und der Relax & Glow Behandlung ist LED bereits enthalten. Zu den anderen Gesichtsbehandlungen ergänzen Mitglieder im Lune Mondkreis das Lune Glow-Upgrade mit LED-Maske und Radiofrequenz für 35 €."],
       highlight: "Sie Ihrer Haut nach einer Behandlung einen zusätzlichen Regenerationsschub geben möchten, zu Unreinheiten neigen oder einfach zehn Minuten entspannen wollen." },
     rows: [
       { tag: "Add-on", name: "LED Maske", text: "Zu jeder Gesichtsbehandlung buchbar", min: "10 Min.", price: 10, book: false },
@@ -390,7 +389,7 @@ pages.push(
       ["Ist LED-Licht gefährlich für die Haut?", "Nein. Kosmetisches LED-Licht arbeitet ohne UV-Strahlung und ohne Hitze. Zum Schutz der Augen tragen Sie während der Anwendung eine Schutzbrille."],
       ["Welche Lichtfarbe ist die richtige?", "Rotlicht nutzen wir vor allem für Anti-Aging und Regeneration, Blaulicht bei unreiner Haut. Wir wählen die Einstellung passend zu Ihrem Hautbild."],
       ["Wann sollte man auf LED verzichten?", "Bei Lichtempfindlichkeit, Einnahme lichtsensibilisierender Medikamente, Epilepsie oder in der Schwangerschaft sprechen Sie uns bitte vorher an."],
-      ["Was kostet LED-Therapie in Worms?", "Als Add-on kostet die LED-Maske bei Lune Beauty 10 € (10 Minuten). Im Hydra Glow Facial, in der Anti-Aging und der Relax & Glow Behandlung ist LED bereits enthalten."],
+      ["Was kostet LED-Therapie in Worms?", "Als Lune Glow-Upgrade mit Radiofrequenz kostet die LED-Maske für Mitglieder im Lune Mondkreis 35 € (20 Minuten). Im Hydra Glow Facial, in der Anti-Aging und der Relax & Glow Behandlung ist LED bereits enthalten."],
     ],
     ctaTitle: "Gesichtsbehandlung mit LED anfragen", ctaText: "Lune Beauty · Mittelstraße 1 · 67547 Worms. Wir beraten Sie gern, welche Behandlung zu Ihrer Haut passt.",
     related: DEVICE_RELATED,
