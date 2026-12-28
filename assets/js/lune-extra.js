@@ -65,6 +65,9 @@
       Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + (k === 'Hals & Dekolleté' ? ' · + 10 bis 16 €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : ' · + ' + EXTRAS[k][1] + ' €') + '</option>'; }).join('') +
       '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Ab dem zweiten Besuch buchen Mitglieder im Lune Mondkreis einzelne Leistungen auch ohne Hauptbehandlung, direkt per <a href="https://wa.me/491791544002" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
+    // extras appear only once a main treatment is chosen
+    function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value); }
+    toggle(); setInterval(toggle, 800);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
     try {
       var q = new URLSearchParams(location.search).get('service');
@@ -75,14 +78,14 @@
       }, 400);
     } catch (_) {}
     $('booking-extra').addEventListener('change', function(){ setTimeout(update, 30); });
-    $('booking-service').addEventListener('change', function(){ setTimeout(update, 30); });
+    $('booking-service').addEventListener('change', function(){ toggle(); setTimeout(update, 30); });
   }
   // called by the submit handler: the extra goes into the notes, duration and price include it
   window.LuneExtra = {
     apply: function(fd){
       var e = fd.get('extra'); fd.delete('extra');
-      if (!e || !EXTRAS[e]) return;
       var b = base();
+      if (!e || !EXTRAS[e] || !b.d) return;
       fd.set('notes', (String(fd.get('notes') || '') + ' [Ergänzung: ' + e + ']').trim());
       var v = val(e);
       if (b.d) fd.set('durationMinutes', String(b.d + v[0]));

@@ -154,7 +154,7 @@ const pages = [
       { tag: "High-Tech Facial", name: "Hydra Glow Facial (Aquafacial)", svc: "Hydra Glow Facial (Aquafacial)", text: "Hydradermabrasion · Ausreinigung · Ultraschall · Massage · Serum · LED-Therapie", min: "90 Min.", price: 130 },
       { tag: "Feuchtigkeit", name: "Hydro Boost Gesicht", text: "Intensive Feuchtigkeit für glattere, prallere Haut.", min: "75 Min.", price: 89 },
       { tag: "Auszeit", name: "Relax & Glow Behandlung", text: "Luxuspflege · LED-Therapie · entspannende Massage", min: "90 Min.", price: 110 },
-      ...ADDONS,
+      
     ],
     stepsTitle: "So läuft Ihr Aquafacial ab", stepsLead: "90 Minuten, ruhig und präzise – jeder Schritt ist auf Ihre Haut abgestimmt.",
     steps: [["Hautanalyse & Reinigung", "Wir betrachten Ihr Hautbild, besprechen Ihr Ziel und reinigen die Haut gründlich vor."],
@@ -165,7 +165,7 @@ const pages = [
       ["Für welche Haut ist das Aquafacial geeignet?", "Für fast alle Hauttypen – besonders bei fahler, müder, trockener oder großporiger Haut. Bei sehr empfindlicher Haut empfehlen wir vorab eine kurze Beratung oder unser Sensi Treatment."],
       ["Sieht man danach Rötungen?", "Meist ist die Haut direkt danach frisch und rosig. Leichte Rötungen klingen in der Regel nach kurzer Zeit ab – Sie sind sofort wieder gesellschaftsfähig."],
       ["Wie oft sollte man ein Aquafacial machen?", "Für ein gleichmäßig gepflegtes Hautbild empfehlen wir eine Behandlung alle 4 bis 6 Wochen. Vor besonderen Anlässen idealerweise einige Tage vorher."],
-      ["Was kostet ein Aquafacial in Worms?", "Das Hydra Glow Facial (Aquafacial) kostet bei Lune Beauty 130 € für 90 Minuten. Mitglieder im Lune Mondkreis können das Lune Glow-Upgrade mit LED-Maske und Radiofrequenz für 35 € ergänzen."],
+      ["Was kostet ein Aquafacial in Worms?", "Das Hydra Glow Facial (Aquafacial) kostet bei Lune Beauty 130 € für 90 Minuten."],
       ["Ist ein Aquafacial dasselbe wie ein HydraFacial?", "HydraFacial ist der Markenname eines bestimmten Geräteherstellers. Das Aquafacial arbeitet nach demselben Prinzip der Hydradermabrasion: Reinigung, Peeling und Wirkstoffe mit Wasser und sanftem Vakuum. Bei Lune Beauty kombinieren wir es zusätzlich mit Ultraschall, LED-Licht und Massage."],
       ["Kann ich ein Aquafacial verschenken?", "Ja. Mit einem <a href=\"gutschein-kosmetik-worms.html\">Lune Beauty Geschenkgutschein</a> über 30 €, 50 € oder 100 € kann die Beschenkte ihre Behandlung selbst wählen, zum Beispiel ein Hydra Glow Facial."],
     ],
@@ -190,7 +190,7 @@ const pages = [
       { tag: "Anti-Aging", name: "Anti-Aging Behandlung", text: "Lifting · Anti-Aging Serum · LED-Therapie · Pflege", min: "90 Min.", price: 120 },
       { tag: "Glow", name: "Hydra Glow Facial (Aquafacial)", svc: "Hydra Glow Facial (Aquafacial)", text: "Verfeinert und durchfeuchtet – ideal als Ergänzung.", min: "90 Min.", price: 130 },
       { tag: "Ganzheitlich", name: "Gesicht + Hals + Dekolleté", text: "Pflege von Gesicht bis Dekolleté mit Ampulle und Maske.", min: "75 Min.", price: 85 },
-      ...ADDONS,
+      
     ],
     stepsTitle: "So läuft Ihre Anti-Aging Behandlung ab", stepsLead: "Wirksam und entspannend zugleich – mit klarer Empfehlung für die Pflege zu Hause.",
     steps: [["Beratung & Hautbild", "Wir besprechen Ihre Wünsche und wählen Wirkstoffe und Add-ons passend zu Ihrer Haut."],
@@ -199,7 +199,7 @@ const pages = [
     faq: [
       ["Ab welchem Alter ist eine Anti-Aging Behandlung sinnvoll?", "Sobald Sie es sich wünschen – viele beginnen ab Ende 20 mit vorbeugender Pflege. Entscheidend ist das Hautbild, nicht das Alter."],
       ["Ist die Behandlung mit Nadeln oder Injektionen?", "Nein. Unsere Anti-Aging Behandlung ist rein kosmetisch: Massage, Wirkstoffe, LED-Licht und optional Radiofrequenz – ohne Nadeln und ohne Ausfallzeit."],
-      ["Was bringt Radiofrequenz?", "Radiofrequenz erwärmt die tieferen Hautschichten sanft und unterstützt so ein strafferes, festeres Hautgefühl. Mitglieder im Lune Mondkreis ergänzen sie zusammen mit der LED-Maske als Lune Glow-Upgrade für 35 € zu jeder Gesichtsbehandlung."],
+      ["Was bringt Radiofrequenz?", "Radiofrequenz erwärmt die tieferen Hautschichten sanft und unterstützt so ein strafferes, festeres Hautgefühl."],
       ["Wie oft sollte ich kommen?", "Für ein sichtbares, anhaltendes Ergebnis empfehlen wir eine Kur von mehreren Behandlungen im Abstand von 3 bis 4 Wochen, danach regelmäßige Pflege."],
     ],
     ctaTitle: "Ihre Anti-Aging Behandlung in Worms anfragen", ctaText: "Lune Beauty · Mittelstraße 1 · 67547 Worms. Wir beraten Sie gerne persönlich zur passenden Pflege.",
@@ -257,7 +257,6 @@ const pages = [
         { name: "Anti-Aging Behandlung", text: "Lifting · Anti-Aging Serum · LED-Therapie", min: "90 Min.", price: 120 },
         { name: "Hydra Glow Facial (Aquafacial)", svc: "Hydra Glow Facial (Aquafacial)", text: "Hydradermabrasion · Ultraschall · Serum · LED · Massage", min: "90 Min.", price: 130 },
       ] },
-      { title: "Für Mitglieder", rows: ADDONS },
       { title: "Gesichtswaxing", rows: [
         { name: "Gesichtswaxing komplett", text: "Oberlippe, Kinn und Wangen, mit beruhigender Pflege", min: "25 Min.", price: 46 },
         { name: "Oberlippe · Kinn", text: "Einzeln für Mitglieder im Lune Mondkreis und als Ergänzung zu einer Behandlung", price: "je 29", tag: "Ergänzung", book: false },
@@ -309,7 +308,7 @@ pages.push(
       { tag: "Feuchtigkeit", name: "Hydro Boost Gesicht", text: "Hautanalyse · Reinigung · Peeling · Serum · Hydro-Maske · Abschlusspflege", min: "75 Min.", price: 89 },
       { tag: "Ganzheitlich", name: "Hydro Boost Gesicht & Dekolleté", text: "Feuchtigkeitsritual für Gesicht und Dekolleté", min: "80 Min.", price: 99 },
       { tag: "Intensiv", name: "Hydra Glow Facial (Aquafacial)", svc: "Hydra Glow Facial (Aquafacial)", text: "Hydradermabrasion mit Serum und LED – wenn es noch mehr Glow sein darf.", min: "90 Min.", price: 130 },
-      ...ADDONS,
+      
     ],
     stepsTitle: "So läuft Ihre Hydro Boost Behandlung ab", stepsLead: "75 Minuten Ruhe und Feuchtigkeit – Schritt für Schritt auf Ihre Haut abgestimmt.",
     steps: [["Hautanalyse & Reinigung", "Wir schauen uns Ihr Hautbild an und reinigen die Haut gründlich vor."],
@@ -319,7 +318,7 @@ pages.push(
       ["Für wen ist Hydro Boost geeignet?", "Für alle, deren Haut trocken, gespannt, fahl oder feuchtigkeitsarm ist – unabhängig vom Alter. Auch Mischhaut kann zu wenig Feuchtigkeit haben."],
       ["Was ist der Unterschied zum Aquafacial?", "Hydro Boost ist eine klassische, intensive Feuchtigkeitsbehandlung mit Peeling, Serum und Maske. Beim Aquafacial (Hydra Glow Facial) arbeiten wir zusätzlich mit Hydradermabrasion, Ultraschall und LED."],
       ["Wie oft sollte ich Hydro Boost machen?", "Für ein dauerhaft gut versorgtes Hautbild empfehlen wir alle 4 bis 6 Wochen eine Behandlung – im Winter gern häufiger."],
-      ["Was kostet Hydro Boost in Worms?", "Hydro Boost Gesicht kostet bei Lune Beauty 89 € (75 Minuten), mit Dekolleté 99 € (80 Minuten). Mitglieder im Lune Mondkreis können das Lune Glow-Upgrade mit LED und Radiofrequenz für 35 € ergänzen."],
+      ["Was kostet Hydro Boost in Worms?", "Hydro Boost Gesicht kostet bei Lune Beauty 89 € (75 Minuten), mit Dekolleté 99 € (80 Minuten)."],
     ],
     ctaTitle: "Ihre Hydro Boost Behandlung in Worms anfragen", ctaText: "Lune Beauty · Mittelstraße 1 · 67547 Worms. Senden Sie Ihren Wunschtermin – wir melden uns persönlich.",
     related: [["aquafacial-worms.html", "Aquafacial"], ["led-therapie-worms.html", "LED-Therapie"], ["gesichtsbehandlung-worms.html", "Alle Gesichtsbehandlungen"], ["preise.html", "Preisliste"]],
