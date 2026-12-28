@@ -60,7 +60,7 @@ function head({ title, desc, path, ogTitle, image, imageAlt = "", ld = [], up = 
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}assets/css/lune-premium.css?v=4">
   <link rel="stylesheet" href="${up}assets/css/lune-pages.css?v=3">
-  <link rel="stylesheet" href="${up}assets/css/lune-header.css?v=2">
+  <link rel="stylesheet" href="${up}assets/css/lune-header.css?v=3">
   ${extra}
 ${ld.map(x => `  <script type="application/ld+json">\n${JSON.stringify(Object.assign({ "@context": "https://schema.org" }, x), null, 1)}\n  </script>`).join("\n")}
 </head>
@@ -76,7 +76,7 @@ const THEME_BTN = `<button type="button" class="lune-theme-toggle" id="luneTheme
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
       </button>`;
 const HEADER_ASSETS = up => ({
-  css: `<link rel="stylesheet" href="${up}assets/css/lune-header.css?v=2">`,
+  css: `<link rel="stylesheet" href="${up}assets/css/lune-header.css?v=3">`,
   js: `<script src="${up}assets/js/lune-header.js?v=2" defer></script>`,
 });
 
@@ -95,9 +95,6 @@ const MENU_TREAT = [
   ["Technologien", [
     ["radiofrequenz-worms.html", "Radiofrequenz", "Straffendes Hautgefühl"],
     ["led-therapie-worms.html", "LED-Therapie", "Lichtpflege für die Haut"],
-  ]],
-  ["Lune Journeys", [
-    ["index.html#journeys", "Lune Journeys", "3 Termine in 8 Wochen"],
   ]],
   ["Beratung", [
     ["skin-ai.html", "Lune Skin Check", "Kostenlose digitale Hautanalyse"],
@@ -131,7 +128,7 @@ function header({ up = "", home = false, cart = false, theme = false } = {}) {
           <div class="lx-drop wide" id="lxDropTreat">
             ${groups[0]}
             <div>${groups[1]}${groups[2]}${groups[3]}</div>
-            <div class="lx-all"><a href="${href("index.html#services")}">Alle Behandlungen ansehen <span aria-hidden="true">→</span></a></div>
+            <a class="lx-feature" href="${href("index.html#journeys")}"><small>Neu · Lune Journeys</small><b>Drei Termine. Acht Wochen.</b><span>Glow · Zeitlos · Rundum, ab 299 €</span><em>Entdecken →</em></a><div class="lx-all"><a href="${href("index.html#services")}">Alle Behandlungen ansehen <span aria-hidden="true">→</span></a></div>
           </div>
         </li>
         <li><a class="lx-top" href="${up}preise.html">Preise</a></li>
@@ -156,7 +153,7 @@ function header({ up = "", home = false, cart = false, theme = false } = {}) {
     <nav class="lx-sheet-panel" aria-label="Mobile Navigation">
       <ul class="lx-m-list">
         <li><button class="lx-m-acc" type="button" aria-expanded="false">Behandlungen ${CARET}</button>
-          <div class="lx-m-sub"><div>${MENU_TREAT.map(([t, items]) => `<span class="lx-m-t">${t}</span>${items.map(mItem).join("")}`).join("")}${mItem(["index.html#services", "Alle Behandlungen"])}</div></div></li>
+          <div class="lx-m-sub"><div><a class="lx-m-feature" href="index.html#journeys"><small>Neu</small>Lune Journeys · 3 Termine in 8 Wochen</a>${MENU_TREAT.map(([t, items]) => `<span class="lx-m-t">${t}</span>${items.map(mItem).join("")}`).join("")}${mItem(["index.html#services", "Alle Behandlungen"])}</div></div></li>
         <li><a class="lx-m-link" href="${up}preise.html">Preise</a></li>
         <li><a class="lx-m-link" href="${up}shop.html">Shop</a></li>
         <li><button class="lx-m-acc" type="button" aria-expanded="false">Studio ${CARET}</button>

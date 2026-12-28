@@ -130,3 +130,14 @@ html[data-theme="dark"] .lx-header .lx-cta{background:linear-gradient(135deg,#d9
   body.lx-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.lx-header *,.lx-header{transition:none!important}}
+
+/* Lune Journeys: featured entry in the treatments menu */
+.lx-header .lx-drop a.lx-feature{grid-column:1/-1;position:relative;margin:8px 0 2px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#1f1913,#3a2d20);border:1px solid rgba(201,164,98,.55);color:#fbf6ee!important;overflow:hidden}
+.lx-header .lx-drop a.lx-feature:before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,98,.28),transparent 65%)}
+.lx-header .lx-drop a.lx-feature small{display:block;color:#c9a462;font:800 .64rem/1.2 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.lx-header .lx-drop a.lx-feature b{font:500 1.12rem/1.2 'Playfair Display',serif;color:#fbf6ee}
+.lx-header .lx-drop a.lx-feature span{color:rgba(244,237,226,.75)}
+.lx-header .lx-drop a.lx-feature em{position:absolute;right:18px;bottom:16px;font-style:normal;color:#c9a462;font:700 .82rem 'Inter',sans-serif}
+.lx-header .lx-drop a.lx-feature:hover{background:linear-gradient(135deg,#2a2119,#46372a)}
+.lx-header .lx-m-sub a.lx-m-feature{margin:6px 0 10px;border-left:0;border-radius:14px;padding:10px 14px;min-height:52px;background:linear-gradient(135deg,#1f1913,#3a2d20);color:#fbf6ee!important;font:600 .95rem 'Inter',sans-serif;gap:10px}
+.lx-header .lx-m-sub a.lx-m-feature small{color:#1f1913;background:#c9a462;border-radius:999px;padding:3px 8px;font:800 .6rem/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase}
