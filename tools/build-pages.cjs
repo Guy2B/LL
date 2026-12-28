@@ -248,6 +248,11 @@ const pages = [
     lead: "Bei Lune buchen Sie Zeit für sich: ein ruhiger Raum, hochwertige Produkte und eine Kosmetikerin, die sich ganz Ihnen widmet. Alle Behandlungen inklusive persönlicher Beratung.",
     secondaryHref: "skin-ai.html", secondaryLabel: "Kostenloser Skin Check",
     groups: [
+      { title: "Les Rituels de Lune · 3 Termine", rows: [
+        { tag: "Das Glow-Ritual", name: "Clair de Lune", svc: "Rituel Clair de Lune", text: "Hydra Glow Facial · Hydro Boost & Dekolleté · Relax & Glow", min: "3 Termine", price: 299 },
+        { tag: "Das Anti-Aging-Ritual", name: "Lune Éternelle", svc: "Rituel Lune Éternelle", text: "Hydra Glow Facial · Anti-Aging · Anti-Aging mit LED & Radiofrequenz", min: "3 Termine", price: 359 },
+        { tag: "Das Ritual von Kopf bis Fuß", name: "Constellation", svc: "Rituel Constellation", text: "Hydra Glow + Waxing · Hydro Boost + Spa Maniküre · Relax & Glow + Spa Fußpflege", min: "3 Termine", price: 429 },
+      ] },
       { title: "Gesichtsbehandlungen", rows: [
         { name: "Basisbehandlung Gesicht", text: "Reinigung · Peeling · Bedampfen · Ausreinigung · Maske · Abschlusspflege · auf Wunsch mit Hals & Dekolleté + 16 €", min: "60 Min.", price: 69 },
         { name: "Hydro Boost Gesicht", text: "Intensive Feuchtigkeit für glattere, prallere Haut · auf Wunsch mit Dekolleté + 10 €", min: "75 Min.", price: 89 },
