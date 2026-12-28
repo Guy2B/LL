@@ -1518,6 +1518,98 @@
 
 
 <!-- ===============================
+     LUNE JOURNEYS (ab 01.01.2027)
+=============================== -->
+<style id="lune-journeys-css">
+#journeys{background:linear-gradient(180deg,#1f1913 0%,#2b2219 100%);color:#f4ede2;padding:clamp(56px,9vw,104px) 16px;position:relative;overflow:hidden}
+#journeys:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,98,.20),transparent 65%);pointer-events:none}
+#journeys .jr-inner{max-width:1120px;margin:0 auto;position:relative}
+#journeys .jr-kicker{display:block;text-align:center;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:#c9a462;margin-bottom:14px}
+#journeys h2{font-family:'Playfair Display',serif;font-weight:500;text-align:center;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.12;margin:0 0 16px;color:#fbf6ee}
+#journeys .jr-lead{max-width:640px;margin:0 auto 42px;text-align:center;line-height:1.7;color:rgba(244,237,226,.78)}
+#journeys .jr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+#journeys .jr-card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(201,164,98,.35);border-radius:26px;padding:28px 24px 24px;background:rgba(255,255,255,.035);backdrop-filter:blur(2px)}
+#journeys .jr-card.featured{border-color:#c9a462;background:linear-gradient(180deg,rgba(201,164,98,.16),rgba(255,255,255,.03))}
+#journeys .jr-badge{position:absolute;top:-12px;left:24px;background:#c9a462;color:#1f1913;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+#journeys .jr-card h3{font-family:'Playfair Display',serif;font-weight:500;font-size:1.55rem;margin:4px 0 6px;color:#fbf6ee}
+#journeys .jr-sub{font-size:.92rem;color:rgba(244,237,226,.7);margin:0 0 18px;line-height:1.5}
+#journeys .jr-steps{list-style:none;margin:0 0 18px;padding:0;border-left:1px solid rgba(201,164,98,.45)}
+#journeys .jr-steps li{position:relative;padding:0 0 14px 18px;font-size:.93rem;line-height:1.45}
+#journeys .jr-steps li:before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#c9a462}
+#journeys .jr-steps b{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#c9a462;font-weight:600;margin-bottom:2px}
+#journeys .jr-incl{font-size:.85rem;line-height:1.55;color:rgba(244,237,226,.72);margin:auto 0 18px;padding-top:12px;border-top:1px solid rgba(201,164,98,.22)}
+#journeys .jr-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#journeys .price{font-family:'Playfair Display',serif;font-size:2rem;color:#fbf6ee;line-height:1}
+#journeys .jr-was{display:block;font-size:.8rem;color:rgba(244,237,226,.55);margin-top:6px}
+#journeys .jr-was s{opacity:.9}
+#journeys .service-meta{display:none}
+#journeys .book-link{display:inline-block;background:#c9a462;color:#1f1913;text-decoration:none;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:12px 18px;border-radius:999px;white-space:nowrap}
+#journeys .book-link:hover{background:#d9b878}
+#journeys .jr-note{text-align:center;font-size:.85rem;color:rgba(244,237,226,.6);margin:28px auto 0;max-width:620px;line-height:1.6}
+@media(max-width:900px){#journeys .jr-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+</style>
+<section id="journeys" aria-labelledby="journeys-title">
+  <div class="jr-inner">
+    <span class="jr-kicker">Lune Journeys</span>
+    <h2 id="journeys-title">Drei Termine. Acht Wochen.<br>Eine Haut, die man spürt.</h2>
+    <p class="jr-lead">Unsere Journeys verbinden ausgewählte Behandlungen zu einer Reise in drei Etappen. Ihre Haut erneuert sich etwa alle vier Wochen: im richtigen Rhythmus begleitet, wird das Ergebnis tiefer und hält länger. Und Sie schenken sich drei Momente nur für sich.</p>
+
+    <ul class="jr-grid">
+      <li class="jr-card">
+        <h3>Glow Journey</h3>
+        <p class="jr-sub">Für frische, klare und strahlende Haut.</p>
+        <ul class="jr-steps">
+          <li><b>Woche 1 · Erneuern</b>Hydra Glow Facial</li>
+          <li><b>Woche 4 · Nähren</b>Hydro Boost Gesicht &amp; Dekolleté</li>
+          <li><b>Woche 8 · Strahlen</b>Relax &amp; Glow Behandlung</li>
+        </ul>
+        <p class="jr-incl">Inklusive Hautanalyse zu Beginn und am Ende, persönlichem Pflegeplan und einem Pflegeprodukt von Hildegard Braukmann für zu Hause, abgestimmt auf das, was wir während Ihrer Journey über Ihre Haut erfahren haben.</p>
+        <div class="service-meta">⏱ 90 Minuten</div>
+        <div class="jr-foot">
+          <div><div class="price">299 €</div><span class="jr-was">statt <s>339 €</s></span></div>
+          <a href="#booking" class="book-link" data-service="Lune Glow Journey">Journey anfragen</a>
+        </div>
+      </li>
+
+      <li class="jr-card featured">
+        <span class="jr-badge">Die vollständige Erfahrung</span>
+        <h3>Rundum Journey</h3>
+        <p class="jr-sub">Von Kopf bis Fuß: Gesicht, Hände und Füße in drei langen Auszeiten.</p>
+        <ul class="jr-steps">
+          <li><b>Woche 1 · Erneuern</b>Hydra Glow Facial + Gesichtswaxing komplett</li>
+          <li><b>Woche 4 · Nähren</b>Hydro Boost Gesicht + Spa Maniküre</li>
+          <li><b>Woche 8 · Verwöhnen</b>Relax &amp; Glow + Spa Fußpflege</li>
+        </ul>
+        <p class="jr-incl">Inklusive Hautanalyse zu Beginn und am Ende, persönlichem Pflegeplan und einem Pflegeprodukt von Hildegard Braukmann für zu Hause, abgestimmt auf das, was wir während Ihrer Journey über Ihre Haut erfahren haben.</p>
+        <div class="service-meta">⏱ 115 Minuten</div>
+        <div class="jr-foot">
+          <div><div class="price">429 €</div><span class="jr-was">statt <s>499 €</s></span></div>
+          <a href="#booking" class="book-link" data-service="Lune Rundum Journey">Journey anfragen</a>
+        </div>
+      </li>
+
+      <li class="jr-card">
+        <h3>Zeitlos Journey</h3>
+        <p class="jr-sub">Für ein sichtbar strafferes, revitalisiertes Hautbild.</p>
+        <ul class="jr-steps">
+          <li><b>Woche 1 · Erneuern</b>Hydra Glow Facial</li>
+          <li><b>Woche 4 · Straffen</b>Anti-Aging Behandlung</li>
+          <li><b>Woche 8 · Vollenden</b>Anti-Aging mit LED &amp; Radiofrequenz</li>
+        </ul>
+        <p class="jr-incl">Inklusive Hautanalyse zu Beginn und am Ende, persönlichem Pflegeplan und einem Pflegeprodukt von Hildegard Braukmann für zu Hause, abgestimmt auf das, was wir während Ihrer Journey über Ihre Haut erfahren haben.</p>
+        <div class="service-meta">⏱ 90 Minuten</div>
+        <div class="jr-foot">
+          <div><div class="price">359 €</div><span class="jr-was">statt <s>405 €</s></span></div>
+          <a href="#booking" class="book-link" data-service="Lune Zeitlos Journey">Journey anfragen</a>
+        </div>
+      </li>
+    </ul>
+
+    <p class="jr-note">Alle drei Termine werden zu Beginn gemeinsam geplant. Die Journey wird beim ersten Termin bezahlt. Auch als Geschenk erhältlich.</p>
+  </div>
+</section>
+
+<!-- ===============================
      PRICING (FULL + PREMIUM BOOKING)
 =============================== -->
 <section id="pricing" class="section reveal-up">
@@ -2054,6 +2146,12 @@
             <option value="Gesichtswaxing komplett">Gesichtswaxing komplett</option>
           </optgroup>
 
+          <optgroup label="Lune Journeys · 3 Termine in 8 Wochen">
+            <option value="Lune Glow Journey">Lune Glow Journey</option>
+            <option value="Lune Zeitlos Journey">Lune Zeitlos Journey</option>
+            <option value="Lune Rundum Journey">Lune Rundum Journey</option>
+          </optgroup>
+
           <optgroup label="Maniküre & Fußpflege">
             <option value="Spa Maniküre">Spa Maniküre</option>
             <option value="Spa Fußpflege">Spa Fußpflege</option>
@@ -2507,7 +2605,7 @@
 
   function catalogue(){
     var c={};
-    document.querySelectorAll('#pricing .book-link[data-service]').forEach(function(link){
+    document.querySelectorAll('#pricing .book-link[data-service],#journeys .book-link[data-service]').forEach(function(link){
       var li=link.closest('li'); if(!li)return;
       var name=String(link.dataset.service||'').trim(); if(!name)return;
       var meta=li.querySelector('.service-meta');
@@ -2811,7 +2909,7 @@
     var select=form&&form.querySelector('[name="service"]');
     if(!form||!select)return null;
     var wanted=norm(select.value), result=null;
-    document.querySelectorAll('#pricing .book-link[data-service]').forEach(function(link){
+    document.querySelectorAll('#pricing .book-link[data-service],#journeys .book-link[data-service]').forEach(function(link){
       if(result||norm(link.dataset.service)!==wanted)return;
       var li=link.closest('li'); if(!li)return;
       result={

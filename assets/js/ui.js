@@ -254,7 +254,10 @@ const SERVICE_PRICES = {
   "Augenbrauen färben": "35 €",
   "Augenbrauenkorrektur": "35 €",
   "Kombi Augenbehandlung": "69 €",
-  "Lune Augenblick": "69 €"
+  "Lune Augenblick": "69 €",
+  "Lune Glow Journey": "299 €",
+  "Lune Zeitlos Journey": "359 €",
+  "Lune Rundum Journey": "429 €"
 };
 
 function selectBookingService(service, options = {}) {

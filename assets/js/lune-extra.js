@@ -22,7 +22,7 @@
   function base(){
     var s = $('booking-service'), out = {d: 0, p: 0};
     if (!s || !s.value) return out;
-    document.querySelectorAll('#pricing .book-link[data-service]').forEach(function(a){
+    document.querySelectorAll('#pricing .book-link[data-service],#journeys .book-link[data-service]').forEach(function(a){
       if (out.d || a.getAttribute('data-service') !== s.value) return;
       var li = a.closest('li'); if (!li) return;
       out.d = num((li.querySelector('.service-meta') || {}).textContent, /(\d+)\s*Min/);
@@ -66,7 +66,7 @@
       '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Einzelne Leistungen bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
     // extras appear only once a main treatment is chosen
-    function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value); }
+    function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value) || /Journey$/.test(sv.value); }
     toggle(); setInterval(toggle, 800);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
     try {
