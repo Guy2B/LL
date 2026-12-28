@@ -245,16 +245,17 @@ const SERVICE_PRICES = {
   "Kinn Waxing": "15 €",
   "Gesichtswaxing komplett": "30 €",
   "Klassische Maniküre": "33 €",
-  "Spa Maniküre": "38 €",
+  "Spa Maniküre": "59 €",
   "Basis Fußpflege": "50 €",
   "Spa Fußpflege": "65 €",
   "Farbe": "10 €",
   "Farbe entfernen (Füße)": "20 €",
   "Farbe entfernen (Hände)": "10 €",
-  "Wimpernfärben": "20 €",
-  "Augenbrauen färben": "15 €",
-  "Augenbrauenkorrektur": "15 €",
-  "Kombi Augenbehandlung": "45 €"
+  "Wimpernfärben": "35 €",
+  "Augenbrauen färben": "35 €",
+  "Augenbrauenkorrektur": "35 €",
+  "Kombi Augenbehandlung": "69 €",
+  "Lune Augenblick": "69 €"
 };
 
 function selectBookingService(service, options = {}) {

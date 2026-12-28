@@ -11,7 +11,7 @@ const priceRow = r => `      <article class="price-row">
           <strong>${esc(r.name)}</strong>
           <span>${esc(r.text)}${r.min ? ` <em>· ${r.min}</em>` : ""}</span>
         </div>
-        <div class="price-side"><b>${r.price} €</b>${r.book === false ? "" : `<a class="price-book" href="${bookHref(r.svc || r.name)}" aria-label="Termin anfragen für ${esc(r.name)}">Termin anfragen</a>`}</div>
+        <div class="price-side"><b>${/\d/.test(String(r.price)) ? r.price + " €" : r.price}</b>${r.book === false ? "" : `<a class="price-book" href="${bookHref(r.svc || r.name)}" aria-label="Termin anfragen für ${esc(r.name)}">Termin anfragen</a>`}</div>
       </article>`;
 
 function hero(p) {
@@ -243,10 +243,10 @@ const pages = [
     file: "preise.html", heroImg: "lune/hero-preise.webp", heroNote: ["Mittelstraße 1", "Ihr Studio in Worms"],
     title: "Preise Kosmetik Worms | Preisliste Lune Beauty Kosmetikstudio",
     ogTitle: "Preise – Lune Beauty Kosmetikstudio Worms",
-    desc: "Preise von Lune Beauty in Worms: Gesichtsbehandlung ab 69 €, Aquafacial 130 €, Anti-Aging 120 €, Maniküre ab 33 €, Fußpflege ab 50 €.",
+    desc: "Preise von Lune Beauty in Worms: Gesichtsbehandlung ab 69 €, Aquafacial 130 €, Anti-Aging 120 €, Spa Maniküre 59 €, Spa Fußpflege 65 €, Lune Augenblick 69 €.",
     serviceName: "Kosmetikbehandlungen in Worms", crumb: "Preise",
     kicker: "Preisliste · Worms", h1: "Preise – klar, transparent, ohne Überraschungen.",
-    lead: "Alle Behandlungen von Lune Beauty in Worms auf einen Blick. Inklusive persönlicher Beratung.",
+    lead: "Bei Lune buchen Sie Zeit für sich: ein ruhiger Raum, hochwertige Produkte und eine Kosmetikerin, die sich ganz Ihnen widmet. Alle Behandlungen inklusive persönlicher Beratung.",
     secondaryHref: "skin-ai.html", secondaryLabel: "Kostenloser Skin Check",
     groups: [
       { title: "Gesichtsbehandlungen", rows: [
@@ -267,18 +267,13 @@ const pages = [
         { name: "Gesichtswaxing komplett", text: "Oberlippe, Kinn und Wangen", min: "20–25 Min.", price: 30 },
       ] },
       { title: "Maniküre & Fußpflege", rows: [
-        { name: "Klassische Maniküre", text: "Feilen · Polieren", price: 33 },
-        { name: "Spa Maniküre", text: "Handbad · Nagelhautpflege · Handmaske · Handmassage", price: 52 },
-        { name: "Basis Fußpflege", text: "Fußbad · Schneiden · Feilen · Nagelhaut · Hornhaut · Pflege", price: 50 },
-        { name: "Spa Fußpflege", text: "Fußbad · Peeling · Packung · Massage · Pflege", price: 65 },
-        { name: "Farbe", text: "Lack für einen gepflegten Look", price: 10, book: false },
-        { name: "Farbe entfernen (Hände / Füße)", text: "Schonende Entfernung alter Lacke", price: "10 / 20", book: false },
+        { name: "Spa Maniküre", text: "Warmes Handbad · Nagelhautpflege · Handmaske · Handmassage · Finish", min: "45 Min.", price: 59 },
+        { name: "Spa Fußpflege", text: "Fußbad · Peeling · Hornhautpflege · Packung · Massage · Pflege", min: "60 Min.", price: 65 },
+        { name: "Klassische Maniküre · Basis Fußpflege · Farbservice", text: "Für Stammkundinnen und als Ergänzung zu einer Behandlung", price: "auf Anfrage", tag: "Ergänzung", book: false },
       ] },
       { title: "Augenpflege", rows: [
-        { name: "Wimpernfärben", text: "Betonte Wimpern – ganz ohne Mascara", price: 20 },
-        { name: "Augenbrauen färben", text: "Natürlich definierte Brauen", price: 15 },
-        { name: "Augenbrauenkorrektur", text: "Harmonisch geformte Brauen", price: 15 },
-        { name: "Kombi Augenbehandlung", text: "Korrektur · Brauen färben · Wimpernfärben", price: 45 },
+        { name: "Lune Augenblick", svc: "Lune Augenblick", text: "Beratung · Augenbrauenkorrektur · Brauen färben · Wimpernfärben · beruhigende Augenpflege", min: "45 Min.", price: 69 },
+        { name: "Wimpernfärben · Augenbrauen färben · Augenbrauenkorrektur", text: "Einzeln für Stammkundinnen und als Ergänzung zu einer Behandlung", price: "je 35", tag: "Ergänzung", book: false },
       ] },
     ],
     note: "Alle Preise inklusive persönlicher Beratung. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Bitte sagen Sie Termine mindestens 24 Stunden vorher ab – siehe <a href=\"agb.html\">AGB</a>.",
@@ -427,7 +422,7 @@ function gutscheinPage() {
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE }, { "@type": "ListItem", position: 2, name: p.crumb, item: url }] },
     { "@type": "FAQPage", mainEntity: GS_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
-  const ideas = [["Aquafacial", "Hydra Glow Facial für frische, klare Haut", "130 €", "aquafacial-worms.html"], ["Spa Maniküre", "Handbad, Nagelpflege, Maske und Massage", "52 €", "manikuere-pedikuere-worms.html"], ["Kombi Augenbehandlung", "Brauen formen und färben, Wimpern färben", "45 €", "augenpflege-worms.html"]];
+  const ideas = [["Aquafacial", "Hydra Glow Facial für frische, klare Haut", "130 €", "aquafacial-worms.html"], ["Spa Maniküre", "Handbad, Nagelpflege, Maske und Massage", "59 €", "manikuere-pedikuere-worms.html"], ["Lune Augenblick", "Unser Ritual für Brauen und Wimpern", "69 €", "augenpflege-worms.html"]];
   const html = head({ title: "Gutschein Kosmetik Worms | Geschenkgutschein Lune Beauty", desc: "Kosmetik-Gutschein in Worms: Lune Beauty Geschenkgutschein über 30 €, 50 € oder 100 €, sofort per E-Mail, 3 Jahre gültig, für alle Behandlungen und Produkte.", path: file, ogTitle: "Kosmetik-Gutschein Worms – Lune Beauty", image: SITE + "assets/img/lune/hero-gutschein.webp", ld }) + `
 ${nav({ active: "" })}
 
