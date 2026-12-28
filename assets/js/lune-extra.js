@@ -6,6 +6,7 @@
   'use strict';
   // name: [minutes, price €]
   var EXTRAS = {
+    'Hals & Dekolleté': [15, 16],
     'LED Maske': [10, 10],
     'Radiofrequenz': [10, 10],
     'Oberlippe Waxing': [10, 29],
@@ -30,12 +31,24 @@
     });
     return out;
   }
+  // Dekolleté costs less with the Hydro Boost (89 → 99 €, 75 → 80 min) than with the Basisbehandlung (69 → 85 €, 60 → 75 min)
+  function val(e){
+    var s = $('booking-service');
+    if (e === 'Hals & Dekolleté' && s && s.value === 'Hydro Boost Gesicht') return [5, 10];
+    return EXTRAS[e];
+  }
+  // old links of the former combined treatments: main treatment + extra
+  var ALIAS = {
+    'Basisbehandlung Gesicht + Hals + Dekolleté': ['Basisbehandlung Gesicht', 'Hals & Dekolleté'],
+    'Hydro Boost Gesicht & Dekolleté': ['Hydro Boost Gesicht', 'Hals & Dekolleté'],
+    'Kombi Augenbehandlung': ['Lune Augenblick', '']
+  };
   function chosen(){ var x = $('booking-extra'); return x && EXTRAS[x.value] ? x.value : ''; }
   function eur(n){ return n.toFixed(2).replace('.', ',') + ' €'; }
   function update(){
     var e = chosen(), b = base(), dur = $('booking-duration'), price = $('booking-price'), info = $('booking-service-meta');
     if (!e || !b.d) return;
-    var d = b.d + EXTRAS[e][0], p = b.p + EXTRAS[e][1];
+    var v = val(e), d = b.d + v[0], p = b.p + v[1];
     if (dur) dur.value = String(d);
     if (price) price.value = String(p);
     if (info){ info.hidden = false; info.textContent = '⏱ ' + d + ' Minuten · ' + eur(p) + ' (inkl. ' + e + ')'; }
@@ -48,11 +61,18 @@
     div.className = 'booking-field';
     div.innerHTML = '<label for="booking-extra">Ergänzung zu Ihrer Behandlung <span style="font-weight:400;opacity:.7">(optional)</span></label>' +
       '<select id="booking-extra" name="extra" translate="no" class="notranslate"><option value="">Keine Ergänzung</option>' +
-      Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + ' · + ' + EXTRAS[k][1] + ' €</option>'; }).join('') +
+      Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + (k === 'Hals & Dekolleté' ? ' · + 10 bis 16 €' : ' · + ' + EXTRAS[k][1] + ' €') + '</option>'; }).join('') +
       '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Ab dem zweiten Besuch buchen Mitglieder im Lune Mondkreis einzelne Leistungen auch ohne Hauptbehandlung, direkt per <a href="https://wa.me/491791544002" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
-    try { var q = new URLSearchParams(location.search).get('service'); if (q && EXTRAS[q]) $('booking-extra').value = q; } catch (_) {}
+    try {
+      var q = new URLSearchParams(location.search).get('service');
+      if (q && EXTRAS[q]) $('booking-extra').value = q;
+      else if (q && ALIAS[q]) setTimeout(function(){
+        var s = $('booking-service'); s.value = ALIAS[q][0]; s.dispatchEvent(new Event('change', {bubbles: true}));
+        if (ALIAS[q][1]) { $('booking-extra').value = ALIAS[q][1]; setTimeout(update, 60); }
+      }, 400);
+    } catch (_) {}
     $('booking-extra').addEventListener('change', function(){ setTimeout(update, 30); });
     $('booking-service').addEventListener('change', function(){ setTimeout(update, 30); });
   }
@@ -63,8 +83,9 @@
       if (!e || !EXTRAS[e]) return;
       var b = base();
       fd.set('notes', (String(fd.get('notes') || '') + ' [Ergänzung: ' + e + ']').trim());
-      if (b.d) fd.set('durationMinutes', String(b.d + EXTRAS[e][0]));
-      if (b.p) fd.set('price', String(b.p + EXTRAS[e][1]));
+      var v = val(e);
+      if (b.d) fd.set('durationMinutes', String(b.d + v[0]));
+      if (b.p) fd.set('price', String(b.p + v[1]));
     },
     reset: function(){ var x = $('booking-extra'); if (x) x.value = ''; }
   };

@@ -250,10 +250,8 @@ const pages = [
     secondaryHref: "skin-ai.html", secondaryLabel: "Kostenloser Skin Check",
     groups: [
       { title: "Gesichtsbehandlungen", rows: [
-        { name: "Basisbehandlung Gesicht", text: "Reinigung · Peeling · Bedampfen · Ausreinigung · Maske · Abschlusspflege", min: "60 Min.", price: 69 },
-        { name: "Gesicht + Hals + Dekolleté", text: "Inklusive Ampulle und pflegender Maske", min: "75 Min.", price: 85 },
-        { name: "Hydro Boost Gesicht", text: "Intensive Feuchtigkeit für glattere, prallere Haut", min: "75 Min.", price: 89 },
-        { name: "Hydro Boost Gesicht & Dekolleté", text: "Feuchtigkeitsritual für Gesicht und Dekolleté", min: "80 Min.", price: 99 },
+        { name: "Basisbehandlung Gesicht", text: "Reinigung · Peeling · Bedampfen · Ausreinigung · Maske · Abschlusspflege · auf Wunsch mit Hals & Dekolleté + 16 €", min: "60 Min.", price: 69 },
+        { name: "Hydro Boost Gesicht", text: "Intensive Feuchtigkeit für glattere, prallere Haut · auf Wunsch mit Dekolleté + 10 €", min: "75 Min.", price: 89 },
         { name: "Aknebehandlung", text: "Tiefenreinigung · Fruchtsäure · Ausreinigung · Maske", min: "70 Min.", price: 89 },
         { name: "Sensi Treatment", text: "Sanft und beruhigend für empfindliche Haut", min: "75 Min.", price: 89 },
         { name: "Relax & Glow Behandlung", text: "Luxuspflege · LED-Therapie · entspannende Massage", min: "90 Min.", price: 110 },
