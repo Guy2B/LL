@@ -48,6 +48,13 @@
   function eur(n){ return n.toFixed(2).replace('.', ',') + ' €'; }
   function update(){
     var e = chosen(), b = base(), dur = $('booking-duration'), price = $('booking-price'), info = $('booking-service-meta');
+    // a Journey is three appointments: show the total price and the length of the first one
+    var sv = $('booking-service');
+    if (sv && /Journey$/.test(sv.value) && b.d && info){
+      info.hidden = false;
+      info.textContent = '3 Termine in 8 Wochen · ' + eur(b.p) + ' gesamt · 1. Termin ca. ' + b.d + ' Minuten';
+      return;
+    }
     if (!e || !b.d) return;
     var v = val(e), d = b.d + v[0], p = b.p + v[1];
     if (dur) dur.value = String(d);
