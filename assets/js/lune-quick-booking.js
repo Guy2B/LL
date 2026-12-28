@@ -30,7 +30,7 @@
       '.lqb button{min-height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#2f261d,#6e5226);color:#fff;font:700 1rem Inter,Arial,sans-serif;cursor:pointer}' +
       '.lqb button[disabled]{opacity:.6}' +
       '.lqb .fine{font:13px/1.55 Inter,Arial,sans-serif;color:#7a6c58;margin:0}' +
-      '.lqb .fine summary{cursor:pointer;list-style:none}' +
+      '.lqb .fine summary{cursor:pointer;list-style:none;font:13px/1.55 Inter,Arial,sans-serif!important;color:#7a6c58!important;padding:0!important;margin:0!important;background:none!important;border:0!important}' +
       '.lqb .cb{display:flex;gap:8px;align-items:flex-start;font-weight:400}.lqb .cb input{width:18px;height:18px;min-height:0;flex:none;margin:2px 0 0}' +
       '.lqb .ok{padding:16px;border-radius:16px;background:#eef6ea;border:1px solid #b9d7ad;color:#2f5b25;font:500 1rem/1.5 Inter,Arial,sans-serif}' +
       '.lqb .err{color:#b83227;font:500 .9rem/1.4 Inter,Arial,sans-serif}' +
