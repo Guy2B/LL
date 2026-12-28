@@ -48,9 +48,9 @@
   function eur(n){ return n.toFixed(2).replace('.', ',') + ' €'; }
   function update(){
     var e = chosen(), b = base(), dur = $('booking-duration'), price = $('booking-price'), info = $('booking-service-meta');
-    // a Journey is three appointments: show the total price and the length of the first one
+    // a Rituel (Les Rituels de Lune) is three appointments: show the total price and the length of the first one
     var sv = $('booking-service');
-    if (sv && /Journey$/.test(sv.value) && b.d && info){
+    if (sv && /^Rituel /.test(sv.value) && b.d && info){
       info.hidden = false;
       info.textContent = '3 Termine im Abstand von 3 oder 4 Wochen · ' + eur(b.p) + ' gesamt · 1. Termin ca. ' + b.d + ' Minuten';
       return;
@@ -73,7 +73,7 @@
       '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Einzelne Leistungen bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
     // extras appear only once a main treatment is chosen
-    function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value) || /Journey$/.test(sv.value); }
+    function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value) || /^Rituel /.test(sv.value); }
     toggle(); setInterval(toggle, 800);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
     try {
