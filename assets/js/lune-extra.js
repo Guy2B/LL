@@ -74,7 +74,7 @@
     field.parentNode.insertBefore(div, field.nextSibling);
     // extras appear only once a main treatment is chosen
     function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value) || /^Rituel /.test(sv.value); }
-    toggle(); setInterval(toggle, 800);
+    toggle(); setInterval(function(){ toggle(); var sv = $('booking-service'); if (sv && /^Rituel /.test(sv.value)) update(); }, 800);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
     try {
       var q = new URLSearchParams(location.search).get('service');
