@@ -70,7 +70,7 @@
       if (q && EXTRAS[q]) $('booking-extra').value = q;
       else if (q && ALIAS[q]) setTimeout(function(){
         var s = $('booking-service'); s.value = ALIAS[q][0]; s.dispatchEvent(new Event('change', {bubbles: true}));
-        if (ALIAS[q][1]) { $('booking-extra').value = ALIAS[q][1]; setTimeout(update, 60); }
+        if (ALIAS[q][1]) { $('booking-extra').value = ALIAS[q][1]; setTimeout(update, 60); setTimeout(update, 700); }
       }, 400);
     } catch (_) {}
     $('booking-extra').addEventListener('change', function(){ setTimeout(update, 30); });
