@@ -128,7 +128,7 @@ function header({ up = "", home = false, cart = false, theme = false } = {}) {
           <div class="lx-drop wide" id="lxDropTreat">
             ${groups[0]}
             <div>${groups[1]}${groups[2]}${groups[3]}</div>
-            <a class="lx-feature" href="${href("index.html#journeys")}"><small>Neu · Lune Journeys</small><b>Drei Termine. Acht Wochen.</b><span>Glow · Zeitlos · Rundum, ab 299 €</span><em>Entdecken →</em></a><div class="lx-all"><a href="${href("index.html#services")}">Alle Behandlungen ansehen <span aria-hidden="true">→</span></a></div>
+            <a class="lx-feature" href="${href("index.html#journeys")}"><small>Neu · Lune Journeys</small><b>Drei Termine. Ihr Rhythmus.</b><span>Glow · Zeitlos · Rundum, ab 299 €</span><em>Entdecken →</em></a><div class="lx-all"><a href="${href("index.html#services")}">Alle Behandlungen ansehen <span aria-hidden="true">→</span></a></div>
           </div>
         </li>
         <li><a class="lx-top" href="${up}preise.html">Preise</a></li>
@@ -153,7 +153,7 @@ function header({ up = "", home = false, cart = false, theme = false } = {}) {
     <nav class="lx-sheet-panel" aria-label="Mobile Navigation">
       <ul class="lx-m-list">
         <li><button class="lx-m-acc" type="button" aria-expanded="false">Behandlungen ${CARET}</button>
-          <div class="lx-m-sub"><div><a class="lx-m-feature" href="index.html#journeys"><small>Neu</small>Lune Journeys · 3 Termine in 8 Wochen</a>${MENU_TREAT.map(([t, items]) => `<span class="lx-m-t">${t}</span>${items.map(mItem).join("")}`).join("")}${mItem(["index.html#services", "Alle Behandlungen"])}</div></div></li>
+          <div class="lx-m-sub"><div><a class="lx-m-feature" href="index.html#journeys"><small>Neu</small>Lune Journeys · 3 Termine, Ihr Rhythmus</a>${MENU_TREAT.map(([t, items]) => `<span class="lx-m-t">${t}</span>${items.map(mItem).join("")}`).join("")}${mItem(["index.html#services", "Alle Behandlungen"])}</div></div></li>
         <li><a class="lx-m-link" href="${up}preise.html">Preise</a></li>
         <li><a class="lx-m-link" href="${up}shop.html">Shop</a></li>
         <li><button class="lx-m-acc" type="button" aria-expanded="false">Studio ${CARET}</button>

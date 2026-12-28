@@ -52,7 +52,7 @@
     var sv = $('booking-service');
     if (sv && /Journey$/.test(sv.value) && b.d && info){
       info.hidden = false;
-      info.textContent = '3 Termine in 8 Wochen · ' + eur(b.p) + ' gesamt · 1. Termin ca. ' + b.d + ' Minuten';
+      info.textContent = '3 Termine im Abstand von 3 oder 4 Wochen · ' + eur(b.p) + ' gesamt · 1. Termin ca. ' + b.d + ' Minuten';
       return;
     }
     if (!e || !b.d) return;
