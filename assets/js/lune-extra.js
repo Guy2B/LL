@@ -63,7 +63,7 @@
     div.innerHTML = '<label for="booking-extra">Ergänzung zu Ihrer Behandlung <span style="font-weight:400;opacity:.7">(optional)</span></label>' +
       '<select id="booking-extra" name="extra" translate="no" class="notranslate"><option value="">Keine Ergänzung</option>' +
       Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + (k === 'Hals & Dekolleté' ? ' · + 10 bis 16 €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : ' · + ' + EXTRAS[k][1] + ' €') + '</option>'; }).join('') +
-      '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Ab dem zweiten Besuch buchen Mitglieder im Lune Mondkreis einzelne Leistungen auch ohne Hauptbehandlung, direkt per <a href="https://wa.me/491791544002" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.</div>';
+      '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Einzelne Leistungen bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
     // extras appear only once a main treatment is chosen
     function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value); }

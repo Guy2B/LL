@@ -259,16 +259,16 @@ const pages = [
       ] },
       { title: "Gesichtswaxing", rows: [
         { name: "Gesichtswaxing komplett", text: "Oberlippe, Kinn und Wangen, mit beruhigender Pflege", min: "25 Min.", price: 46 },
-        { name: "Oberlippe · Kinn", text: "Einzeln für Mitglieder im Lune Mondkreis und als Ergänzung zu einer Behandlung", price: "je 29", tag: "Ergänzung", book: false },
+        { name: "Oberlippe · Kinn", text: "Oberlippe und Kinn einzeln bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.", price: "je 29", tag: "Ergänzung", book: false },
       ] },
       { title: "Maniküre & Fußpflege", rows: [
         { name: "Spa Maniküre", text: "Warmes Handbad · Nagelhautpflege · Handmaske · Handmassage · Finish", min: "45 Min.", price: 59 },
         { name: "Spa Fußpflege", text: "Fußbad · Peeling · Hornhautpflege · Packung · Massage · Pflege", min: "60 Min.", price: 65 },
-        { name: "Klassische Maniküre · Basis Fußpflege · Farbservice", text: "Für Mitglieder im Lune Mondkreis und als Ergänzung zu einer Behandlung", price: "auf Anfrage", tag: "Ergänzung", book: false },
+        { name: "Klassische Maniküre · Basis Fußpflege · Farbservice", text: "Klassische Maniküre, Basis Fußpflege und Farbservice bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.", price: "auf Anfrage", tag: "Ergänzung", book: false },
       ] },
       { title: "Augenpflege", rows: [
         { name: "Lune Augenblick", svc: "Lune Augenblick", text: "Beratung · Augenbrauenkorrektur · Brauen färben · Wimpernfärben · beruhigende Augenpflege", min: "45 Min.", price: 69 },
-        { name: "Wimpernfärben · Augenbrauen färben · Augenbrauenkorrektur", text: "Einzeln für Mitglieder im Lune Mondkreis und als Ergänzung zu einer Behandlung", price: "je 35", tag: "Ergänzung", book: false },
+        { name: "Wimpernfärben · Augenbrauen färben · Augenbrauenkorrektur", text: "Wimpernfärben, Augenbrauen färben und Augenbrauenkorrektur bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.", price: "je 35", tag: "Ergänzung", book: false },
       ] },
     ],
     note: "Alle Preise inklusive persönlicher Beratung. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Bitte sagen Sie Termine mindestens 24 Stunden vorher ab – siehe <a href=\"agb.html\">AGB</a>.",
