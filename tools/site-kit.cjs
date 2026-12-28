@@ -96,6 +96,9 @@ const MENU_TREAT = [
     ["radiofrequenz-worms.html", "Radiofrequenz", "Straffendes Hautgefühl"],
     ["led-therapie-worms.html", "LED-Therapie", "Lichtpflege für die Haut"],
   ]],
+  ["Lune Journeys", [
+    ["index.html#journeys", "Lune Journeys", "3 Termine in 8 Wochen"],
+  ]],
   ["Beratung", [
     ["skin-ai.html", "Lune Skin Check", "Kostenlose digitale Hautanalyse"],
   ]],
