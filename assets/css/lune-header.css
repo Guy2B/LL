@@ -130,3 +130,13 @@ html[data-theme="dark"] .lx-header .lx-cta{background:linear-gradient(135deg,#d9
   body.lx-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.lx-header *,.lx-header{transition:none!important}}
+
+/* Les Rituels de Lune: compact featured line in the treatments menu */
+.lx-header .lx-drop a.lx-feature{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:2px 0 6px;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,#1f1913,#3a2d20);border:1px solid rgba(201,164,98,.45);color:#fbf6ee!important}
+.lx-header .lx-drop a.lx-feature small{flex:none;background:#c9a462;color:#1f1913;border-radius:999px;padding:3px 8px;font:800 .58rem/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.lx-header .lx-drop a.lx-feature b{font:500 .98rem/1.2 'Playfair Display',serif;color:#fbf6ee}
+.lx-header .lx-drop a.lx-feature span{margin:0;color:rgba(244,237,226,.7);font:400 .8rem 'Inter',sans-serif}
+.lx-header .lx-drop a.lx-feature em{margin-left:auto;font-style:normal;color:#c9a462;font-weight:700}
+.lx-header .lx-drop a.lx-feature:hover{background:linear-gradient(135deg,#2a2119,#46372a)}
+.lx-header .lx-m-sub a.lx-m-feature{margin:6px 0 10px;border-left:0;border-radius:14px;padding:10px 14px;min-height:52px;background:linear-gradient(135deg,#1f1913,#3a2d20);color:#fbf6ee!important;font:600 .95rem 'Inter',sans-serif;gap:10px}
+.lx-header .lx-m-sub a.lx-m-feature small{color:#1f1913;background:#c9a462;border-radius:999px;padding:3px 8px;font:800 .6rem/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase}
