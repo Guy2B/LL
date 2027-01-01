@@ -268,7 +268,7 @@ const pages = [
       ] },
       { title: "Maniküre & Fußpflege", rows: [
         { name: "Spa Maniküre", text: "Warmes Handbad · Nagelhautpflege · Handmaske · Handmassage · Finish", min: "45 Min.", price: 59 },
-        { name: "Spa Fußpflege", text: "Fußbad · Peeling · Hornhautpflege · Packung · Massage · Pflege", min: "60 Min.", price: 65 },
+        { name: "Spa Fußpflege", text: "Fußbad · Peeling · Hornhautpflege · Maske · Massage · Pflege", min: "60 Min.", price: 65 },
         { name: "Klassische Maniküre · Basis Fußpflege · Farbservice", text: "Klassische Maniküre, Basis Fußpflege und Farbservice bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.", price: "auf Anfrage", tag: "Ergänzung", book: false },
       ] },
       { title: "Augenpflege", rows: [
