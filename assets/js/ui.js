@@ -251,7 +251,7 @@ const SERVICE_PRICES = {
   "Farbe entfernen (Füße)": "20 €",
   "Farbe entfernen (Hände)": "10 €",
   "Wimpernfärben": "20 €",
-  "Augenbrauen färben": "35 €",
+  "Augenbrauen färben": "15 €",
   "Augenbrauenkorrektur": "35 €",
   "Kombi Augenbehandlung": "69 €",
   "Lune Augenblick": "48 €",
