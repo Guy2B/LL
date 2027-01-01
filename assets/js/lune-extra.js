@@ -25,7 +25,7 @@
     if (grp === 'Augenpflege') return EYES.filter(function(k){ return k !== v && !(v !== 'Wimpernfärben' && k !== 'Wimpernfärben'); });
     return [];
   }
-  function label(k){ return k + (k === 'Hals & Dekolleté' ? ' · + ' + val(k)[1] + ' €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : k === 'Farbe' ? 'service · + 10 €' : ' · + ' + EXTRAS[k][1] + ' €'); }
+  function label(k){ if (k === 'Farbe') return 'Farbservice · + 10 €'; return k + (k === 'Hals & Dekolleté' ? ' · + ' + val(k)[1] + ' €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : k === 'Farbe' ? 'service · + 10 €' : ' · + ' + EXTRAS[k][1] + ' €'); }
   function $(id){ return document.getElementById(id); }
   function num(v, re){ var m = String(v || '').match(re); return m ? Number(m[1].replace(/\./g, '').replace(',', '.')) : 0; }
   function base(){
