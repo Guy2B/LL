@@ -8,15 +8,24 @@
   var EXTRAS = {
     'Hals & Dekolleté': [15, 16],
     'Lune Glow-Upgrade': [20, 35],
-    'Oberlippe Waxing': [10, 29],
-    'Kinn Waxing': [10, 29],
     'Wimpernfärben': [30, 20],
     'Augenbrauen zupfen': [15, 15],
     'Augenbrauen Pflege': [30, 30],
-    'Klassische Maniküre': [25, 33],
-    'Basis Fußpflege': [45, 50],
     'Farbe': [10, 10]
   };
+  // which extras fit which main treatment (by the option group of the booking select, or by the treatment itself)
+  var EYES = ['Augenbrauen zupfen', 'Augenbrauen Pflege', 'Wimpernfärben'];
+  function allowed(){
+    var s = $('booking-service'); if (!s || !s.value) return [];
+    var v = s.value, opt = s.options[s.selectedIndex], grp = opt && opt.parentNode && opt.parentNode.label || '';
+    if (/^Rituel /.test(v) || v === 'Lune Augenblick') return [];
+    if (grp === 'Gesicht') return (v === 'Basisbehandlung Gesicht' || v === 'Hydro Boost Gesicht' ? ['Hals & Dekolleté'] : []).concat(['Lune Glow-Upgrade'], EYES);
+    if (grp === 'Waxing') return EYES.slice();
+    if (grp === 'Maniküre & Fußpflege') return ['Farbe'];
+    if (grp === 'Augenpflege') return EYES.filter(function(k){ return k !== v && !(v !== 'Wimpernfärben' && k !== 'Wimpernfärben'); });
+    return [];
+  }
+  function label(k){ return k + (k === 'Hals & Dekolleté' ? ' · + ' + val(k)[1] + ' €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : k === 'Farbe' ? 'service · + 10 €' : ' · + ' + EXTRAS[k][1] + ' €'); }
   function $(id){ return document.getElementById(id); }
   function num(v, re){ var m = String(v || '').match(re); return m ? Number(m[1].replace(/\./g, '').replace(',', '.')) : 0; }
   function base(){
@@ -44,7 +53,7 @@
     'LED Maske': ['', 'Lune Glow-Upgrade'],
     'Radiofrequenz': ['', 'Lune Glow-Upgrade']
   };
-  function chosen(){ var x = $('booking-extra'); return x && EXTRAS[x.value] ? x.value : ''; }
+  function chosen(){ var x = $('booking-extra'); return x && EXTRAS[x.value] && allowed().indexOf(x.value) >= 0 ? x.value : ''; }
   function eur(n){ return n.toFixed(2).replace('.', ',') + ' €'; }
   function update(){
     var e = chosen(), b = base(), dur = $('booking-duration'), price = $('booking-price'), info = $('booking-service-meta');
@@ -55,7 +64,14 @@
       info.textContent = '3 Termine im Abstand von 3 oder 4 Wochen · ' + eur(b.p) + ' gesamt · 1. Termin ca. ' + b.d + ' Minuten';
       return;
     }
-    if (!e || !b.d) return;
+    if (!b.d) return;
+    if (!e){
+      if (dur) dur.value = String(b.d);
+      if (price) price.value = String(b.p);
+      if (info){ info.hidden = false; info.textContent = '⏱ ' + b.d + ' Minuten · ' + eur(b.p); }
+      if (window.LuneUpdateBookingTimeLimits) window.LuneUpdateBookingTimeLimits();
+      return;
+    }
     var v = val(e), d = b.d + v[0], p = b.p + v[1];
     if (dur) dur.value = String(d);
     if (price) price.value = String(p);
@@ -68,17 +84,24 @@
     var div = document.createElement('div');
     div.className = 'booking-field';
     div.innerHTML = '<label for="booking-extra">Ergänzung zu Ihrer Behandlung <span style="font-weight:400;opacity:.7">(optional)</span></label>' +
-      '<select id="booking-extra" name="extra" translate="no" class="notranslate"><option value="">Keine Ergänzung</option>' +
-      Object.keys(EXTRAS).map(function(k){ return '<option value="' + k + '">' + k + (k === 'Hals & Dekolleté' ? ' · + 10 bis 16 €' : k === 'Lune Glow-Upgrade' ? ' (LED + Radiofrequenz) · + 35 €' : ' · + ' + EXTRAS[k][1] + ' €') + '</option>'; }).join('') +
-      '</select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Einzelne Leistungen bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.</div>';
+      '<select id="booking-extra" name="extra" translate="no" class="notranslate"><option value="">Keine Ergänzung</option></select><div class="service-meta" style="margin-top:6px;font-size:.88rem">Einzelne Leistungen bieten wir Mitgliedern im Lune Mondkreis sowie in Kombination mit einer Behandlung an. Sprechen Sie uns gern an.</div>';
     field.parentNode.insertBefore(div, field.nextSibling);
     // extras appear only once a main treatment is chosen
-    function toggle(){ var sv = $('booking-service'); div.hidden = !(sv && sv.value) || /^Rituel /.test(sv.value); }
+    // only the extras that fit the chosen treatment are offered; none fit → the field stays hidden
+    var last = null;
+    function toggle(){
+      var sv = $('booking-service'), sel = $('booking-extra'), list = allowed(), key = (sv && sv.value || '') + '|' + list.join(',');
+      div.hidden = !list.length;
+      if (key === last) return; last = key;
+      var keep = sel.value;
+      sel.innerHTML = '<option value="">Keine Ergänzung</option>' + list.map(function(k){ return '<option value="' + k + '">' + label(k) + '</option>'; }).join('');
+      sel.value = list.indexOf(keep) >= 0 ? keep : '';
+    }
     toggle(); setInterval(function(){ toggle(); var sv = $('booking-service'); if (sv && /^Rituel /.test(sv.value)) update(); }, 800);
     // a link like index.html?service=LED%20Maske presets the extra (it is no longer a main treatment)
     try {
       var q = new URLSearchParams(location.search).get('service');
-      if (q && EXTRAS[q]) $('booking-extra').value = q;
+      if (q && EXTRAS[q]) { var o = document.createElement('option'); o.value = q; o.textContent = label(q); $('booking-extra').appendChild(o); $('booking-extra').value = q; }
       else if (q && ALIAS[q]) setTimeout(function(){
         var s = $('booking-service'); if (ALIAS[q][0]) { s.value = ALIAS[q][0]; s.dispatchEvent(new Event('change', {bubbles: true})); }
         if (ALIAS[q][1]) { $('booking-extra').value = ALIAS[q][1]; setTimeout(update, 60); setTimeout(update, 700); }
@@ -92,7 +115,7 @@
     apply: function(fd){
       var e = fd.get('extra'); fd.delete('extra');
       var b = base();
-      if (!e || !EXTRAS[e] || !b.d) return;
+      if (!e || !EXTRAS[e] || !b.d || allowed().indexOf(e) < 0) return;
       fd.set('notes', (String(fd.get('notes') || '') + ' [Ergänzung: ' + e + ']').trim());
       var v = val(e);
       if (b.d) fd.set('durationMinutes', String(b.d + v[0]));
