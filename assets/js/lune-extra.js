@@ -10,12 +10,12 @@
     'Lune Glow-Upgrade': [20, 35],
     'Oberlippe Waxing': [10, 29],
     'Kinn Waxing': [10, 29],
-    'Wimpernfärben': [30, 35],
-    'Augenbrauen färben': [30, 35],
-    'Augenbrauenkorrektur': [30, 35],
+    'Wimpernfärben': [30, 20],
+    'Augenbrauen zupfen': [15, 15],
+    'Augenbrauen Pflege': [30, 30],
     'Klassische Maniküre': [25, 33],
     'Basis Fußpflege': [45, 50],
-    'Farbe': [30, 10]
+    'Farbe': [10, 10]
   };
   function $(id){ return document.getElementById(id); }
   function num(v, re){ var m = String(v || '').match(re); return m ? Number(m[1].replace(/\./g, '').replace(',', '.')) : 0; }
