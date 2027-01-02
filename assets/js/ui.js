@@ -257,9 +257,9 @@ const SERVICE_PRICES = {
   "Lune Augenblick": "48 €",
   "Augenbrauen zupfen": "15 €",
   "Augenbrauen Pflege": "30 €",
-  "Rituel Clair de Lune": "299 €",
-  "Rituel Lune Éternelle": "359 €",
-  "Rituel Constellation": "429 €"
+  "Rituel Clair de Lune": "309 €",
+  "Rituel Lune Éternelle": "379 €",
+  "Rituel Constellation": "459 €"
 };
 
 function selectBookingService(service, options = {}) {
