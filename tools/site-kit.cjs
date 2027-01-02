@@ -128,7 +128,7 @@ function header({ up = "", home = false, cart = false, theme = false } = {}) {
           <div class="lx-drop wide" id="lxDropTreat">
             ${groups[0]}
             <div>${groups[1]}${groups[2]}${groups[3]}</div>
-            <a class="lx-feature" href="${href("rituels-de-lune.html")}"><small>Neu · Les Rituels de Lune</small><b>Drei Termine. Ihr Rhythmus.</b><span>Clair de Lune · Lune Éternelle · Constellation, ab 299 €</span><em>Entdecken →</em></a><div class="lx-all"><a href="${href("index.html#services")}">Alle Behandlungen ansehen <span aria-hidden="true">→</span></a></div>
+            <a class="lx-feature" href="${href("rituels-de-lune.html")}"><small>Neu · Les Rituels de Lune</small><b>Drei Termine. Ihr Rhythmus.</b><span>Clair de Lune · Lune Éternelle · Constellation, ab 309 €</span><em>Entdecken →</em></a><div class="lx-all"><a href="${href("index.html#services")}">Alle Behandlungen ansehen <span aria-hidden="true">→</span></a></div>
           </div>
         </li>
         <li><a class="lx-top" href="${up}preise.html">Preise</a></li>
