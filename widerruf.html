@@ -257,6 +257,7 @@
       .then(function(r){return r.json();}).then(function(d){
         if(!d.ok)throw new Error(d.error||"Fehler");
         var at=new Date(d.receivedAt).toLocaleString("de-DE");
+        if(d.misdirected){f.reset();show("Wichtig: Diese Bestellnummer konnten wir bei Lune Beauty nicht finden. Unsere Bestellnummern beginnen mit „LB-“. Vermutlich haben Sie bei einem anderen Shop mit ähnlichem Namen bestellt: Bitte senden Sie Ihren Widerruf direkt an diesen Verkäufer, damit Ihre Frist gewahrt bleibt. Ihre Nachricht ist am "+at+" bei uns gespeichert"+(d.mailed?", ein Hinweis ging an Ihre E-Mail-Adresse.":"."),true);return;}
         f.reset();show("Ihr Widerruf ist am "+at+" bei uns eingegangen."+(d.mailed?" Die Eingangsbestätigung wurde an Ihre E-Mail-Adresse gesendet.":" Bitte bewahren Sie diese Bestätigung auf (z. B. Screenshot)."),true);
       }).catch(function(err){show((err&&err.message)||"Übermittlung fehlgeschlagen. Bitte widerrufen Sie per E-Mail an kontakt@lunebeauty.de.");})
       .finally(function(){b.disabled=false;b.textContent="Widerruf bestätigen";});
